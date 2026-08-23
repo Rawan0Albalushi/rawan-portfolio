@@ -165,6 +165,13 @@ body {
     radial-gradient(ellipse at center, #2c141b 0%, #12070a 68%);
 }
 
+.line-clamp-4 {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

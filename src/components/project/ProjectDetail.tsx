@@ -5,6 +5,11 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { FadeIn } from "@/components/ui/AnimatedSection";
 import { PlaceholderBadge } from "@/components/ui/LanguageToggle";
 import { ProjectVideo } from "@/components/project/ProjectVideo";
+import {
+  getHostname,
+  getProjectMediaFrame,
+  ProjectMediaFrame,
+} from "@/components/project/ProjectMedia";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { cn } from "@/lib/utils/cn";
 import type { Project } from "@/types";
@@ -23,6 +28,7 @@ export function ProjectDetail({
   const { t, locale } = useLanguage();
   const BackIcon = locale === "ar" ? ArrowRight : ArrowLeft;
 
+  const hostname = getHostname(project.liveUrl);
   const facts = [
     project.client && { label: t.project.client, value: project.client[locale] },
     project.category && {
@@ -86,25 +92,29 @@ export function ProjectDetail({
                 {t.project.visitLive}
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
-              <p className="mt-2 text-sm text-charcoal/50 tracking-wide">
-                {new URL(project.liveUrl).hostname.replace(/^www\./, "")}
-              </p>
+              {hostname && (
+                <p className="mt-2 text-sm text-charcoal/50 tracking-wide">
+                  {hostname}
+                </p>
+              )}
             </FadeIn>
           )}
         </div>
 
         {project.video && (
           <FadeIn delay={0.1}>
-            <div className="relative overflow-hidden rounded-[1.5rem] border border-charcoal/10 project-stage shadow-[0_24px_80px_-36px_rgba(43,43,43,0.55)]">
-              <div className="aspect-[16/10] md:aspect-[16/9]">
-                <ProjectVideo
-                  src={project.video}
-                  poster={project.poster}
-                  title={project.title[locale]}
-                  objectFit={project.videoFit ?? "contain"}
-                />
-              </div>
-            </div>
+            <ProjectMediaFrame
+              frame={getProjectMediaFrame(project)}
+              url={project.liveUrl}
+              mediaClassName="aspect-[16/10] md:aspect-[16/9]"
+            >
+              <ProjectVideo
+                src={project.video}
+                poster={project.poster}
+                title={project.title[locale]}
+                objectFit={project.videoFit ?? "contain"}
+              />
+            </ProjectMediaFrame>
           </FadeIn>
         )}
 
@@ -134,7 +144,7 @@ export function ProjectDetail({
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 text-burgundy hover:text-dark-burgundy"
                       >
-                        {new URL(project.liveUrl).hostname}
+                        {hostname || project.liveUrl}
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
                     </dd>

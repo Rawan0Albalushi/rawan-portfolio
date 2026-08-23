@@ -44,6 +44,7 @@ export type Project = {
   video?: string;
   poster?: string;
   videoFit?: "contain" | "cover";
+  mediaFrame?: "browser" | "stage";
   technologies: string[];
   scope?: ProjectScopeItem[];
   challenges: LocalizedString[];

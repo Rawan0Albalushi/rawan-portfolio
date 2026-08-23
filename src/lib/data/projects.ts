@@ -30,6 +30,7 @@ export const projects: Project[] = [
     liveUrl: "https://liwan.om/",
     video: "/projects/mockup-liwan-om.mp4",
     videoFit: "contain",
+    mediaFrame: "stage",
     technologies: [
       "Landing Page",
       "UI / UX",
@@ -178,6 +179,7 @@ export const projects: Project[] = [
     liveUrl: "https://bonyan.liwan.om/build-a-home",
     video: "/projects/Bonyan - Google Chrome 2026-08-20 12-37-33.mp4",
     videoFit: "cover",
+    mediaFrame: "browser",
     technologies: [
       "Web Product",
       "Guided Flow",

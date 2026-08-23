@@ -7,6 +7,11 @@ import { AnimatedSection, FadeIn } from "@/components/ui/AnimatedSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PlaceholderBadge } from "@/components/ui/LanguageToggle";
 import { ProjectVideo } from "@/components/project/ProjectVideo";
+import {
+  getHostname,
+  getProjectMediaFrame,
+  ProjectMediaFrame,
+} from "@/components/project/ProjectMedia";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { getFeaturedProjects } from "@/lib/data/projects";
 import { cn } from "@/lib/utils/cn";
@@ -33,23 +38,18 @@ export function Projects() {
           headingId="projects-heading"
         />
 
-        <div className="space-y-10">
+        <div className="space-y-24 md:space-y-32">
           {showcase.map((project, index) => (
             <FeaturedProject
               key={project.slug}
               project={project}
-              locale={locale}
               index={index + 1}
-              viewLabel={t.projects.viewProject}
-              visitLabel={t.projects.visitLive}
-              liveLabel={t.projects.live}
-              featuredLabel={t.projects.featured}
             />
           ))}
         </div>
 
         {rest.length > 0 && (
-          <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-7">
+          <div className="mt-16 grid grid-cols-1 lg:grid-cols-2 gap-7">
             {rest.map((project, index) => (
               <ProjectCard
                 key={project.slug}
@@ -66,159 +66,157 @@ export function Projects() {
   );
 }
 
-type FeaturedProjectProps = {
-  project: Project;
-  locale: "en" | "ar";
-  index: number;
-  viewLabel: string;
-  visitLabel: string;
-  liveLabel: string;
-  featuredLabel: string;
-};
-
 function FeaturedProject({
   project,
-  locale,
   index,
-  viewLabel,
-  visitLabel,
-  liveLabel,
-  featuredLabel,
-}: FeaturedProjectProps) {
+}: {
+  project: Project;
+  index: number;
+}) {
+  const { t, locale } = useLanguage();
   const href = `/projects/${project.slug}`;
   const number = String(index).padStart(2, "0");
-  const reverse = index % 2 === 0;
-  const videoFit = project.videoFit ?? "contain";
+  const frame = getProjectMediaFrame(project);
+  const hostname = getHostname(project.liveUrl);
+  const facts = [
+    project.client && { label: t.project.client, value: project.client[locale] },
+    { label: t.project.role, value: project.role[locale] },
+    { label: t.project.year, value: project.year },
+    project.category && {
+      label: t.project.category,
+      value: project.category[locale],
+    },
+  ].filter(Boolean) as { label: string; value: string }[];
 
   return (
     <FadeIn>
-      <article className="group relative overflow-hidden rounded-[1.75rem] border border-charcoal/10 bg-charcoal text-soft-white shadow-[0_24px_80px_-32px_rgba(43,43,43,0.55)]">
-        <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(176,141,87,0.18),transparent_42%),radial-gradient(ellipse_at_bottom_right,rgba(107,31,50,0.45),transparent_50%)]"
-          aria-hidden="true"
-        />
+      <article>
+        <div className="mb-8 flex items-center gap-4">
+          <span className="font-display text-2xl leading-none text-gold">
+            {number}
+          </span>
+          <span className="h-px flex-1 bg-charcoal/10" aria-hidden="true" />
+          <span className="text-xs tracking-[0.18em] uppercase text-charcoal/45">
+            {t.projects.featured}
+          </span>
+          {project.liveUrl && <LiveBadge label={t.projects.live} />}
+        </div>
 
-        <div className="relative grid grid-cols-1 lg:grid-cols-12 min-h-[36rem] lg:min-h-[40rem]">
-          <div
+        <div className="mb-8 max-w-3xl">
+          <p className="text-sm tracking-[0.16em] uppercase text-charcoal/50">
+            {[project.category?.[locale], project.year]
+              .filter(Boolean)
+              .join("  ·  ")}
+          </p>
+          <h3
             className={cn(
-              "lg:col-span-5 flex flex-col justify-between p-8 md:p-11 lg:p-14 order-2",
-              reverse ? "lg:order-2" : "lg:order-1",
+              "mt-3 text-[clamp(2.15rem,4.4vw,3.4rem)] leading-[1.15] tracking-tight text-charcoal",
+              locale === "ar" ? "font-arabic" : "font-display",
             )}
           >
-            <div>
-              <div className="flex flex-wrap items-center gap-3 mb-8">
-                <span className="font-display text-gold/90 text-lg tracking-wide">
-                  {number}
-                </span>
-                <span className="h-px w-8 bg-gold/40" aria-hidden="true" />
-                <span className="text-xs tracking-[0.16em] uppercase text-soft-white/60">
-                  {featuredLabel}
-                </span>
-                {project.liveUrl && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-gold/10 px-2.5 py-1 text-[11px] tracking-[0.14em] uppercase text-gold">
-                    <span className="h-1.5 w-1.5 rounded-full bg-gold animate-pulse" />
-                    {liveLabel}
-                  </span>
-                )}
-              </div>
+            {project.title[locale]}
+          </h3>
+          <p className="mt-3 text-lg md:text-xl text-burgundy leading-snug">
+            {project.subtitle[locale]}
+          </p>
+        </div>
 
-              <p className="text-sm tracking-[0.16em] uppercase text-soft-white/55 mb-3">
-                {[project.category?.[locale], project.year]
-                  .filter(Boolean)
-                  .join("  ·  ")}
-              </p>
-
-              <h3
-                className={cn(
-                  "text-[clamp(2.1rem,4vw,3.25rem)] leading-[1.15] tracking-tight text-soft-white",
-                  locale === "ar" ? "font-arabic" : "font-display",
-                )}
+        <Link
+          href={href}
+          className="group/media block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-burgundy"
+          aria-label={`${t.projects.viewProject}: ${project.title[locale]}`}
+        >
+          <ProjectMediaFrame
+            frame={frame}
+            url={project.liveUrl}
+            className="transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/media:-translate-y-1 group-hover/media:shadow-[0_36px_80px_-22px_rgba(31,31,31,0.5)]"
+          >
+            {project.video ? (
+              <motion.div
+                className="h-full w-full"
+                whileHover={{ scale: 1.015 }}
+                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
               >
+                <ProjectVideo
+                  src={project.video}
+                  poster={project.poster}
+                  title={project.title[locale]}
+                  objectFit={project.videoFit ?? "contain"}
+                  preload="auto"
+                  className="h-full"
+                />
+              </motion.div>
+            ) : (
+              <div className="flex h-full items-center justify-center text-soft-white/30">
                 {project.title[locale]}
-              </h3>
-              <p className="mt-4 text-lg md:text-xl text-gold/90 leading-snug">
-                {project.subtitle[locale]}
-              </p>
-              <p className="mt-6 text-base md:text-lg text-soft-white/80 leading-relaxed max-w-lg">
-                {project.summary[locale]}
-              </p>
-            </div>
-
-            <div className="mt-12">
-              <div className="flex flex-wrap gap-2 mb-8">
-                {project.technologies.slice(0, 5).map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-3 py-1.5 text-xs tracking-wide uppercase border border-soft-white/12 text-soft-white/70"
-                  >
-                    {tech}
-                  </span>
-                ))}
               </div>
-
-              <div className="flex flex-wrap items-center gap-3">
-                <Link
-                  href={href}
-                  className="inline-flex items-center gap-2 rounded-sm bg-soft-white px-5 py-3 text-base font-medium text-charcoal hover:bg-beige transition-colors"
-                >
-                  {viewLabel}
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-                {project.liveUrl && (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-sm border border-soft-white/20 px-5 py-3 text-base text-soft-white/90 hover:border-gold hover:text-gold transition-colors"
-                  >
-                    {visitLabel}
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </a>
-                )}
-              </div>
-            </div>
-          </div>
-
-          <div
-            className={cn(
-              "lg:col-span-7 relative min-h-[20rem] sm:min-h-[26rem] lg:min-h-full order-1",
-              reverse ? "lg:order-1" : "lg:order-2",
             )}
-          >
-            <Link
-              href={href}
-              className="absolute inset-3 sm:inset-5 lg:inset-6 overflow-hidden rounded-[1.15rem] project-stage ring-1 ring-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
-              aria-label={`${viewLabel}: ${project.title[locale]}`}
-            >
-              {project.video ? (
-                <motion.div
-                  className="h-full w-full"
-                  whileHover={{ scale: 1.02 }}
-                  transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            <div
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10 opacity-80 transition-opacity duration-500 group-hover/media:opacity-100"
+              aria-hidden="true"
+            />
+            <span className="pointer-events-none absolute bottom-5 start-5 inline-flex items-center gap-2 rounded-sm bg-soft-white/95 px-3.5 py-2 text-sm font-medium text-charcoal opacity-0 translate-y-1 transition-all duration-500 group-hover/media:opacity-100 group-hover/media:translate-y-0">
+              {t.projects.preview}
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </span>
+          </ProjectMediaFrame>
+        </Link>
+
+        <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
+          <dl className="grid grid-cols-2 gap-6 lg:col-span-4 lg:grid-cols-1 lg:gap-7">
+            {facts.map((fact) => (
+              <div key={fact.label} className="border-s-2 border-gold/40 ps-4">
+                <dt className="text-xs tracking-[0.16em] uppercase text-charcoal/50">
+                  {fact.label}
+                </dt>
+                <dd className="mt-1.5 text-charcoal/85 leading-snug">
+                  {fact.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+
+          <div className="lg:col-span-8">
+            <p className="text-base md:text-lg text-charcoal/80 leading-relaxed line-clamp-4">
+              {project.summary[locale]}
+            </p>
+
+            <div className="mt-7 flex flex-wrap gap-2">
+              {project.technologies.slice(0, 5).map((tech) => (
+                <span
+                  key={tech}
+                  className="px-3 py-1.5 text-xs tracking-wide uppercase border border-charcoal/10 text-charcoal/65 bg-beige/50"
                 >
-                  <ProjectVideo
-                    src={project.video}
-                    poster={project.poster}
-                    title={project.title[locale]}
-                    objectFit={videoFit}
-                    preload="auto"
-                    className="h-full"
-                  />
-                </motion.div>
-              ) : (
-                <div className="flex h-full items-center justify-center text-soft-white/30">
-                  {project.title[locale]}
-                </div>
+                  {tech}
+                </span>
+              ))}
+            </div>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Link
+                href={href}
+                className="inline-flex items-center gap-2 rounded-sm bg-burgundy px-5 py-3 text-base font-medium text-soft-white hover:bg-dark-burgundy transition-colors"
+              >
+                {t.projects.viewProject}
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-sm border border-charcoal/15 px-5 py-3 text-base text-charcoal hover:border-burgundy hover:text-burgundy transition-colors"
+                >
+                  {t.projects.visitLive}
+                  {hostname && (
+                    <span className="hidden sm:inline text-charcoal/40">
+                      · {hostname}
+                    </span>
+                  )}
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </a>
               )}
-              <div
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-black/10"
-                aria-hidden="true"
-              />
-              <span className="pointer-events-none absolute top-4 start-4 h-6 w-6 border-t border-s border-gold/50" aria-hidden="true" />
-              <span className="pointer-events-none absolute top-4 end-4 h-6 w-6 border-t border-e border-gold/50" aria-hidden="true" />
-              <span className="pointer-events-none absolute bottom-4 start-4 h-6 w-6 border-b border-s border-gold/50" aria-hidden="true" />
-              <span className="pointer-events-none absolute bottom-4 end-4 h-6 w-6 border-b border-e border-gold/50" aria-hidden="true" />
-            </Link>
+            </div>
           </div>
         </div>
       </article>
@@ -243,11 +241,13 @@ export function ProjectCard({
   headingId,
   variant = "default",
 }: ProjectCardProps) {
+  const { t } = useLanguage();
   const href =
     variant === "case-study"
       ? `/case-studies/${project.slug}`
       : `/projects/${project.slug}`;
   const number = String(index).padStart(2, "0");
+  const frame = getProjectMediaFrame(project);
 
   return (
     <FadeIn delay={index * 0.08}>
@@ -261,26 +261,39 @@ export function ProjectCard({
           className="flex h-full flex-col overflow-hidden rounded-2xl border border-charcoal/8 bg-beige/30 hover:bg-beige/60 hover:border-burgundy/20 transition-all duration-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
         >
           {project.video && (
-            <div className="relative aspect-[16/10] overflow-hidden project-stage">
+            <ProjectMediaFrame
+              frame={frame}
+              url={project.liveUrl}
+              compact
+              className="rounded-none border-0 border-b border-charcoal/8 shadow-none"
+            >
               <ProjectVideo
                 src={project.video}
                 poster={project.poster}
                 title={project.title[locale]}
                 objectFit={project.videoFit ?? "cover"}
               />
-            </div>
+            </ProjectMediaFrame>
           )}
 
           <div className="flex flex-1 flex-col p-8 md:p-9">
             <div className="flex items-start justify-between gap-4 mb-6">
               <div>
-                <p className="text-sm tracking-[0.16em] uppercase text-charcoal/50 mb-2">
-                  {number}  ·  {project.year}
-                </p>
+                <div className="mb-2 flex flex-wrap items-center gap-2">
+                  <p className="text-sm tracking-[0.16em] uppercase text-charcoal/50">
+                    {number}  ·  {project.year}
+                  </p>
+                  {project.liveUrl && (
+                    <LiveBadge label={t.projects.live} tone="light" />
+                  )}
+                </div>
                 <div className="flex items-center gap-2 flex-wrap">
                   <h3
                     id={headingId}
-                    className="font-display text-2xl leading-snug text-charcoal group-hover:text-burgundy transition-colors"
+                    className={cn(
+                      "text-2xl leading-snug text-charcoal group-hover:text-burgundy transition-colors",
+                      locale === "ar" ? "font-arabic" : "font-display",
+                    )}
                   >
                     {project.title[locale]}
                   </h3>
@@ -318,5 +331,27 @@ export function ProjectCard({
         </Link>
       </motion.article>
     </FadeIn>
+  );
+}
+
+function LiveBadge({
+  label,
+  tone = "default",
+}: {
+  label: string;
+  tone?: "default" | "light";
+}) {
+  return (
+    <span
+      className={cn(
+        "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] tracking-[0.14em] uppercase",
+        tone === "light"
+          ? "border border-burgundy/20 bg-burgundy/5 text-burgundy"
+          : "border border-burgundy/25 bg-burgundy/8 text-burgundy",
+      )}
+    >
+      <span className="h-1.5 w-1.5 rounded-full bg-burgundy animate-pulse" />
+      {label}
+    </span>
   );
 }
