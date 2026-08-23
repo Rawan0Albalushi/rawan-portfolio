@@ -21,7 +21,7 @@ export const experience: ExperienceItem[] = [
     },
     description: {
       en: "Working across quality assurance and development on web and mobile products — analyzing requirements, building backend services, and validating releases before they reach users.",
-      ar: "أعمل على ضمان الجودة والتطوير لمنتجات الويب والجوال: تحليل المتطلبات، وبناء خدمات الخلفية، والتحقق من الإصدارات قبل وصولها للمستخدمين.",
+      ar: "أعمل على ضمان الجودة والتطوير لمنتجات الويب والهاتف: تحليل المتطلبات، وبناء خدمات الخلفية، والتحقق من الإصدارات قبل وصولها للمستخدمين.",
     },
     highlights: [
       {
@@ -34,7 +34,7 @@ export const experience: ExperienceItem[] = [
       },
       {
         en: "Perform manual, functional, regression, smoke, and user acceptance testing, and validate REST APIs with Postman.",
-        ar: "تنفيذ الاختبارات اليدوية والوظيفية والرجعية واختبارات الدخان وقبول المستخدم، واختبار REST APIs باستخدام Postman.",
+        ar: "تنفيذ الاختبارات اليدوية والوظيفية، واختبارات الانحدار والتحقّق السريع وقبول المستخدم، والتحقق من REST APIs باستخدام Postman.",
       },
       {
         en: "Design test cases and scenarios, then report, track, retest, and verify software defects.",

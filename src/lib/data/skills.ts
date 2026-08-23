@@ -10,7 +10,7 @@ export const skillCategories: SkillCategory[] = [
     items: [
       { en: "Manual Testing", ar: "الاختبار اليدوي" },
       { en: "Functional Testing", ar: "الاختبار الوظيفي" },
-      { en: "Smoke Testing", ar: "اختبار الدخان" },
+      { en: "Smoke Testing", ar: "اختبار التحقّق السريع" },
       { en: "API Testing", ar: "اختبار واجهات البرمجة" },
       { en: "User Acceptance Testing (UAT)", ar: "اختبار قبول المستخدم" },
       { en: "Test Planning", ar: "تخطيط الاختبار" },

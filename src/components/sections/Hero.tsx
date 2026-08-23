@@ -6,7 +6,6 @@ import { useLanguage, useLocalized } from "@/lib/i18n/LanguageProvider";
 import { useHydrated } from "@/lib/hooks/useHydrated";
 import { profile, focusAreas } from "@/lib/data/profile";
 import { Button } from "@/components/ui/Button";
-import { FadeIn } from "@/components/ui/AnimatedSection";
 import { cn } from "@/lib/utils/cn";
 
 export function Hero() {
@@ -33,15 +32,6 @@ export function Hero() {
       <div className="relative mx-auto max-w-7xl px-6 lg:px-8 pt-32 md:pt-40 pb-24 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-12 items-end">
           <div className="lg:col-span-7">
-            <FadeIn>
-              <div className="inline-flex items-center gap-2.5 mb-8">
-                <span className="h-1.5 w-1.5 rounded-full bg-burgundy animate-pulse" />
-                <span className="text-sm font-medium tracking-[0.16em] uppercase text-burgundy">
-                  {t.hero.available}
-                </span>
-              </div>
-            </FadeIn>
-
             <motion.div
               initial={hydrated ? { opacity: 0, y: 32 } : false}
               animate={{ opacity: 1, y: 0 }}

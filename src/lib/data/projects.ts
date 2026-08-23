@@ -65,7 +65,7 @@ export const projects: Project[] = [
         },
         description: {
           en: "Four clear offerings: mobile apps, websites, custom software, and UI/UX — each written for business outcomes, not jargon.",
-          ar: "أربع خدمات واضحة: تطبيقات الجوال، المواقع، الحلول المخصصة، وتجربة المستخدم — مكتوبة بلغة النتائج لا المصطلحات.",
+          ar: "أربع خدمات واضحة: تطبيقات الهاتف، المواقع، الحلول المخصصة، وتجربة المستخدم — مكتوبة بلغة النتائج لا المصطلحات.",
         },
       },
       {
@@ -128,7 +128,7 @@ export const projects: Project[] = [
       },
       {
         en: "Built a responsive, Arabic-first landing experience that keeps typography, rhythm, and conversion paths intact from mobile to desktop.",
-        ar: "بناء تجربة هبوط متجاوبة وعربية أولاً تحافظ على الخط والإيقاع ومسارات التحويل من الجوال حتى سطح المكتب.",
+        ar: "بناء تجربة هبوط متجاوبة وعربية أولاً تحافظ على الخط والإيقاع ومسارات التحويل من الهاتف حتى سطح المكتب.",
       },
     ],
     outcomes: [

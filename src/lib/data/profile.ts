@@ -15,7 +15,7 @@ export const profile = {
   } satisfies LocalizedString,
   tagline: {
     en: "Software engineer specializing in quality assurance, web and mobile development, and systems analysis.",
-    ar: "مهندسة برمجيات متخصصة في ضمان الجودة، وتطوير تطبيقات الويب والجوال، وتحليل الأنظمة.",
+    ar: "مهندسة برمجيات متخصصة في ضمان الجودة، وتطوير تطبيقات الويب والهاتف، وتحليل الأنظمة.",
   } satisfies LocalizedString,
   email: "rawan.albaloushi1@gmail.com",
   phone: "+968 96339559",
@@ -42,7 +42,7 @@ export const focusAreas: LocalizedString[] = [
   },
   {
     en: "Web & Mobile Applications",
-    ar: "تطبيقات الويب والجوال",
+    ar: "تطبيقات الويب والهاتف",
   },
   {
     en: "Requirements & System Analysis",
