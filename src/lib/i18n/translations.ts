@@ -1,0 +1,232 @@
+import type { Locale } from "@/types";
+
+export const translations = {
+  en: {
+    nav: {
+      about: "About",
+      experience: "Experience",
+      expertise: "Expertise",
+      projects: "Projects",
+      caseStudies: "Case Studies",
+      achievements: "Education",
+      contact: "Contact",
+    },
+    hero: {
+      available: "Based in the Sultanate of Oman",
+      downloadCv: "Download CV",
+      cvPlaceholder: "CV coming soon",
+      viewWork: "View my work",
+      scroll: "Scroll to explore",
+    },
+    about: {
+      label: "About Me",
+      heading: "Quality-focused engineer with a builder's mindset.",
+      p1: "Software Engineer and Software Quality Assurance Engineer with experience in web and mobile application development, software testing, system analysis, and quality assurance. Skilled in Laravel, REST API testing, requirements analysis, and test case design.",
+      p2: "Currently at Maksab as a Software Quality Assurance Engineer and Software Developer, contributing to backend services, web and mobile applications, and product quality. Previously at Thawani Pay LLC, focused on test planning, functional testing, and quality improvements in Agile teams.",
+      stat1Label: "Years of Experience",
+      stat1Value: "3+",
+      stat2Label: "Core Domains",
+      stat2Value: "6",
+      stat3Label: "Focus",
+      stat3Value: "Quality & Engineering",
+      placeholderNote: "Placeholder content — replace with your details",
+    },
+    experience: {
+      label: "Experience",
+      heading: "Professional journey",
+      placeholderNote: "Placeholder entries — replace with your actual experience",
+    },
+    expertise: {
+      label: "Expertise",
+      heading: "Skills & capabilities",
+      subheading: "A multidisciplinary approach spanning quality assurance, software development, and systems analysis.",
+    },
+    projects: {
+      label: "Selected Work",
+      heading: "Projects, told with clarity.",
+      subheading:
+        "Each piece is presented as a product story — what it is, who it is for, and why the page exists.",
+      viewProject: "View project",
+      visitLive: "Visit live site",
+      live: "Live",
+      featured: "Featured",
+      placeholderNote: "Placeholder projects — replace with your actual work",
+      allProjects: "All projects",
+    },
+    caseStudies: {
+      label: "Case Studies",
+      heading: "In-depth explorations",
+      subheading: "Detailed narratives of challenges, approach, and outcomes.",
+      readCaseStudy: "Read case study",
+      placeholderNote: "Placeholder case studies",
+    },
+    achievements: {
+      label: "Education",
+      heading: "Education & recognition",
+      placeholderNote: "Placeholder achievements — add your certifications",
+    },
+    contact: {
+      label: "Contact",
+      heading: "Let's connect",
+      subheading: "Interested in collaboration, opportunities, or a conversation about quality and software? I'd love to hear from you.",
+      emailLabel: "Email",
+      phoneLabel: "Phone",
+      locationLabel: "Location",
+      socialLabel: "Connect",
+      formName: "Name",
+      formEmail: "Email",
+      formMessage: "Message",
+      formSubmit: "Send message",
+      formNote: "This opens your email application with the message ready to send.",
+    },
+    footer: {
+      rights: "All rights reserved.",
+      builtWith: "Crafted with precision",
+    },
+    project: {
+      role: "My Role",
+      client: "Client",
+      category: "Type",
+      year: "Year",
+      overview: "Overview",
+      scope: "What's on the page",
+      technologies: "Focus",
+      challenges: "Challenges",
+      contributions: "What I shaped",
+      outcomes: "Results",
+      visitLive: "Open live site",
+      liveSite: "Live website",
+      backToProjects: "Back to projects",
+      backToCaseStudies: "Back to case studies",
+      placeholderBadge: "Placeholder",
+    },
+    common: {
+      placeholder: "Placeholder",
+      learnMore: "Learn more",
+    },
+  },
+  ar: {
+    nav: {
+      about: "نبذة",
+      experience: "الخبرة",
+      expertise: "الخبرات",
+      projects: "المشاريع",
+      caseStudies: "دراسات الحالة",
+      achievements: "التعليم",
+      contact: "التواصل",
+    },
+    hero: {
+      available: "مقيمة في سلطنة عُمان",
+      downloadCv: "تحميل السيرة الذاتية",
+      cvPlaceholder: "السيرة الذاتية قريباً",
+      viewWork: "استكشفي أعمالي",
+      scroll: "مرري للاستكشاف",
+    },
+    about: {
+      label: "نبذة عني",
+      heading: "مهندسة تركز على الجودة بعقلية البناء.",
+      p1: "مهندسة برمجيات ومسؤولة جودة البرمجيات بخبرة عملية في تطوير تطبيقات الويب والهواتف، واختبار البرمجيات وتحليل الأنظمة. متخصصة في تحليل المتطلبات، والتحقق من منطق الأعمال، وتصميم حالات الاختبار وتوثيق الأخطاء.",
+      p2: "أعمل حالياً في منصة مكسب كمسؤولة جودة ومبرمجة، أساهم في خدمات الخلفية وتطبيقات الويب والجوال وتحسين جودة المنتجات. سبق أن عملت في Thawani Pay LLC على تخطيط الاختبار والاختبار الوظيفي وتحسين الجودة ضمن فرق Agile.",
+      stat1Label: "سنوات الخبرة",
+      stat1Value: "3+",
+      stat2Label: "مجالات أساسية",
+      stat2Value: "6",
+      stat3Label: "التركيز",
+      stat3Value: "الجودة والهندسة",
+      placeholderNote: "محتوى placeholder — استبدليه بتفاصيلك",
+    },
+    experience: {
+      label: "الخبرة",
+      heading: "المسيرة المهنية",
+      placeholderNote: "إدخالات placeholder — استبدليها بخبرتك الفعلية",
+    },
+    expertise: {
+      label: "الخبرات",
+      heading: "المهارات والقدرات",
+      subheading: "نهج متعدد التخصصات يشمل ضمان الجودة وتطوير البرمجيات وتحليل الأنظمة.",
+    },
+    projects: {
+      label: "أعمال مختارة",
+      heading: "مشاريع تُروى بوضوح.",
+      subheading:
+        "كل عمل يُعرض كقصة منتج: ما هو، لمن صُمم، ولماذا وُجدت الصفحة.",
+      viewProject: "عرض المشروع",
+      visitLive: "زيارة الموقع",
+      live: "مباشر",
+      featured: "مميز",
+      placeholderNote: "مشاريع placeholder — استبدليها بأعمالك الفعلية",
+      allProjects: "جميع المشاريع",
+    },
+    caseStudies: {
+      label: "دراسات الحالة",
+      heading: "استكشافات معمقة",
+      subheading: "سرد تفصيلي للتحديات والنهج والنتائج.",
+      readCaseStudy: "قراءة دراسة الحالة",
+      placeholderNote: "دراسات حالة placeholder",
+    },
+    achievements: {
+      label: "التعليم",
+      heading: "التعليم والتقدير",
+      placeholderNote: "إنجازات placeholder — أضيفي شهاداتك",
+    },
+    contact: {
+      label: "التواصل",
+      heading: "لنتواصل",
+      subheading: "مهتمة بالتعاون أو الفرص أو محادثة حول الجودة والبرمجيات؟ يسعدني سماعك.",
+      emailLabel: "البريد الإلكتروني",
+      phoneLabel: "الهاتف",
+      locationLabel: "الموقع",
+      socialLabel: "تواصل",
+      formName: "الاسم",
+      formEmail: "البريد الإلكتروني",
+      formMessage: "الرسالة",
+      formSubmit: "إرسال الرسالة",
+      formNote: "سيُفتح تطبيق البريد الإلكتروني لديك مع الرسالة جاهزة للإرسال.",
+    },
+    footer: {
+      rights: "جميع الحقوق محفوظة.",
+      builtWith: "صُنعت بدقة",
+    },
+    project: {
+      role: "دوري",
+      client: "العميل",
+      category: "النوع",
+      year: "السنة",
+      overview: "نظرة عامة",
+      scope: "ماذا تحتوي الصفحة",
+      technologies: "التركيز",
+      challenges: "التحديات",
+      contributions: "ما صغته",
+      outcomes: "النتائج",
+      visitLive: "فتح الموقع الحي",
+      liveSite: "الموقع الحي",
+      backToProjects: "العودة للمشاريع",
+      backToCaseStudies: "العودة لدراسات الحالة",
+      placeholderBadge: "Placeholder",
+    },
+    common: {
+      placeholder: "Placeholder",
+      learnMore: "اعرفي المزيد",
+    },
+  },
+} as const;
+
+export type TranslationKey = (typeof translations)["en"] | (typeof translations)["ar"];
+
+export function getTranslation(locale: Locale) {
+  return translations[locale];
+}
+
+export function t(locale: Locale, key: keyof TranslationKey): string {
+  return translations[locale][key] as unknown as string;
+}
+
+export const navItems = [
+  { id: "about", href: "#about", labelKey: "about" as const },
+  { id: "experience", href: "#experience", labelKey: "experience" as const },
+  { id: "expertise", href: "#expertise", labelKey: "expertise" as const },
+  { id: "projects", href: "#projects", labelKey: "projects" as const },
+  { id: "case-studies", href: "#case-studies", labelKey: "caseStudies" as const },
+  { id: "achievements", href: "#achievements", labelKey: "achievements" as const },
+  { id: "contact", href: "#contact", labelKey: "contact" as const },
+];
