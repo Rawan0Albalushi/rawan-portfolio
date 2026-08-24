@@ -40,7 +40,7 @@
 html {
   scroll-behavior: smooth;
   font-size: 16.5px;
-  scroll-padding-top: 6.5rem;
+  scroll-padding-top: 6rem;
 }
 
 html[dir="rtl"] {

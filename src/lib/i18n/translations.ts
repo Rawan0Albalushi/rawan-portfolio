@@ -103,6 +103,10 @@ export const translations = {
     common: {
       placeholder: "Placeholder",
       learnMore: "Learn more",
+      openMenu: "Open menu",
+      closeMenu: "Close menu",
+      menu: "Menu",
+      language: "Language",
     },
   },
   ar: {
@@ -207,6 +211,10 @@ export const translations = {
     common: {
       placeholder: "Placeholder",
       learnMore: "اعرفي المزيد",
+      openMenu: "فتح القائمة",
+      closeMenu: "إغلاق القائمة",
+      menu: "القائمة",
+      language: "اللغة",
     },
   },
 } as const;

@@ -11,16 +11,16 @@ export function LanguageToggle({
   className?: string;
   layoutId?: string;
 }) {
-  const { locale, setLocale } = useLanguage();
+  const { locale, setLocale, t } = useLanguage();
 
   return (
     <div
       className={cn(
-        "relative inline-flex items-center rounded-sm border border-charcoal/10 p-1 bg-soft-white/80",
+        "relative inline-flex items-center rounded-full border border-charcoal/10 p-0.5 bg-soft-white/70",
         className,
       )}
       role="group"
-      aria-label="Language selection"
+      aria-label={t.common.language}
     >
       {(["en", "ar"] as const).map((code) => (
         <button
@@ -28,16 +28,16 @@ export function LanguageToggle({
           type="button"
           onClick={() => setLocale(code)}
           className={cn(
-            "relative px-3.5 py-2 text-sm font-medium tracking-wide rounded-sm transition-colors duration-200",
-            locale === code ? "text-soft-white" : "text-charcoal/60 hover:text-charcoal",
-            code === "ar" && "font-arabic",
+            "relative inline-flex items-center justify-center h-9 min-w-9 px-3 text-[0.7rem] font-medium tracking-[0.14em] leading-none rounded-full transition-colors duration-200",
+            locale === code ? "text-soft-white" : "text-charcoal/55 hover:text-charcoal",
+            code === "ar" && "font-arabic tracking-normal text-[0.9rem] leading-none",
           )}
           aria-pressed={locale === code}
         >
           {locale === code && (
             <motion.span
               layoutId={layoutId}
-              className="absolute inset-0 rounded-sm bg-burgundy"
+              className="absolute inset-0 rounded-full bg-burgundy"
               transition={{ type: "spring", stiffness: 380, damping: 32 }}
               aria-hidden="true"
             />
