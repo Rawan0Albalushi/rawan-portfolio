@@ -2,6 +2,7 @@
 
 import { AnimatedSection, FadeIn } from "@/components/ui/AnimatedSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { CountUp } from "@/components/ui/CountUp";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 
 export function About() {
@@ -38,18 +39,18 @@ export function About() {
                 {t.about.p1}
               </p>
             </FadeIn>
-            <FadeIn delay={0.1}>
+            <FadeIn delay={0.08}>
               <p className="text-base md:text-lg text-charcoal/80 leading-relaxed">
                 {t.about.p2}
               </p>
             </FadeIn>
 
-            <FadeIn delay={0.2}>
+            <FadeIn delay={0.16}>
               <div className="grid grid-cols-3 gap-5 md:gap-8 pt-10 border-t border-charcoal/10">
                 {stats.map((stat) => (
                   <div key={stat.label}>
                     <p className="font-display text-3xl md:text-4xl text-burgundy leading-none">
-                      {stat.value}
+                      <CountUp value={stat.value} />
                     </p>
                     <p className="mt-2.5 text-sm text-charcoal/65 leading-snug">
                       {stat.label}

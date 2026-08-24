@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatedSection } from "@/components/ui/AnimatedSection";
+import { AnimatedSection, Stagger, StaggerItem } from "@/components/ui/AnimatedSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProjectCard } from "@/components/sections/Projects";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
@@ -27,18 +27,19 @@ export function CaseStudies() {
           headingId="case-studies-heading"
         />
 
-        <div className="grid grid-cols-1 gap-8 md:gap-10">
+        <Stagger className="grid grid-cols-1 gap-8 md:gap-10">
           {caseStudies.map((study, index) => (
-            <ProjectCard
-              key={study.slug}
-              project={study}
-              locale={locale}
-              index={index + 1}
-              cta={t.caseStudies.readCaseStudy}
-              variant="case-study"
-            />
+            <StaggerItem key={study.slug}>
+              <ProjectCard
+                project={study}
+                locale={locale}
+                index={index + 1}
+                cta={t.caseStudies.readCaseStudy}
+                variant="case-study"
+              />
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
       </div>
     </AnimatedSection>
   );

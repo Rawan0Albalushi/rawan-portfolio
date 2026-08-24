@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { motion } from "motion/react";
-import { AnimatedSection, FadeIn } from "@/components/ui/AnimatedSection";
+import { motion, useReducedMotion } from "motion/react";
+import { AnimatedSection, FadeIn, Stagger, StaggerItem } from "@/components/ui/AnimatedSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PlaceholderBadge } from "@/components/ui/LanguageToggle";
 import { ProjectVideo } from "@/components/project/ProjectVideo";
@@ -49,17 +49,18 @@ export function Projects() {
         </div>
 
         {rest.length > 0 && (
-          <div className="mt-16 grid grid-cols-1 lg:grid-cols-2 gap-7">
+          <Stagger className="mt-16 grid grid-cols-1 lg:grid-cols-2 gap-7" delay={0.08}>
             {rest.map((project, index) => (
-              <ProjectCard
-                key={project.slug}
-                project={project}
-                locale={locale}
-                index={index + showcase.length + 1}
-                cta={t.projects.viewProject}
-              />
+              <StaggerItem key={project.slug} className="h-full">
+                <ProjectCard
+                  project={project}
+                  locale={locale}
+                  index={index + showcase.length + 1}
+                  cta={t.projects.viewProject}
+                />
+              </StaggerItem>
             ))}
-          </div>
+          </Stagger>
         )}
       </div>
     </AnimatedSection>
@@ -242,6 +243,7 @@ export function ProjectCard({
   variant = "default",
 }: ProjectCardProps) {
   const { t } = useLanguage();
+  const reduced = useReducedMotion();
   const href =
     variant === "case-study"
       ? `/case-studies/${project.slug}`
@@ -250,12 +252,11 @@ export function ProjectCard({
   const frame = getProjectMediaFrame(project);
 
   return (
-    <FadeIn delay={index * 0.08}>
-      <motion.article
-        whileHover={{ y: -4 }}
-        transition={{ duration: 0.3 }}
-        className="group relative h-full"
-      >
+    <motion.article
+      whileHover={reduced ? undefined : { y: -6 }}
+      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+      className="group relative h-full"
+    >
         <Link
           href={href}
           className="flex h-full flex-col overflow-hidden rounded-2xl border border-charcoal/8 bg-beige/30 hover:bg-beige/60 hover:border-burgundy/20 transition-all duration-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
@@ -330,7 +331,6 @@ export function ProjectCard({
           </div>
         </Link>
       </motion.article>
-    </FadeIn>
   );
 }
 

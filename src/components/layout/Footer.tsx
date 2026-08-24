@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { FadeIn, Stagger, StaggerItem } from "@/components/ui/AnimatedSection";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { profile } from "@/lib/data/profile";
 import { socialLinks } from "@/lib/data/social";
@@ -14,7 +15,7 @@ export function Footer() {
     <footer className="bg-dark-burgundy text-soft-white/80">
       <div className="mx-auto max-w-7xl px-6 lg:px-8 py-20 md:py-24">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-10">
-          <div className="md:col-span-5">
+          <FadeIn className="md:col-span-5">
             <Link href="/" className="inline-block group">
               <span
                 className={
@@ -38,15 +39,15 @@ export function Footer() {
             >
               {profile.name[locale === "en" ? "ar" : "en"]}
             </p>
-          </div>
+          </FadeIn>
 
-          <div className="md:col-span-3">
+          <FadeIn delay={0.08} className="md:col-span-3">
             <h3 className="text-sm font-medium tracking-[0.16em] uppercase text-gold mb-5">
               {t.contact.socialLabel}
             </h3>
-            <ul className="space-y-3.5">
+            <Stagger className="space-y-3.5" delay={0.1}>
               {socialLinks.map((link) => (
-                <li key={link.id}>
+                <StaggerItem key={link.id}>
                   <a
                     href={link.href}
                     className="inline-flex items-center gap-2 text-base text-soft-white/80 hover:text-soft-white transition-colors group"
@@ -65,19 +66,19 @@ export function Footer() {
                       aria-hidden="true"
                     />
                   </a>
-                </li>
+                </StaggerItem>
               ))}
-            </ul>
-          </div>
+            </Stagger>
+          </FadeIn>
 
-          <div className="md:col-span-4 md:text-end">
+          <FadeIn delay={0.12} className="md:col-span-4 md:text-end">
             <p className="text-base text-soft-white/60">
               © {year} {profile.name[locale]}. {t.footer.rights}
             </p>
             <p className="mt-2 text-sm text-soft-white/40 tracking-wide">
               {t.footer.builtWith}
             </p>
-          </div>
+          </FadeIn>
         </div>
 
         <div className="mt-12 pt-8 border-t border-soft-white/10 flex items-center justify-between">

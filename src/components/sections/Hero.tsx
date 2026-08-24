@@ -1,18 +1,21 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ArrowDown, Download } from "lucide-react";
 import { useLanguage, useLocalized } from "@/lib/i18n/LanguageProvider";
-import { useHydrated } from "@/lib/hooks/useHydrated";
 import { profile, focusAreas } from "@/lib/data/profile";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils/cn";
+import { easeOutExpo } from "@/lib/motion";
 
 export function Hero() {
   const { t, locale } = useLanguage();
   const tagline = useLocalized(profile.tagline);
-  const hydrated = useHydrated();
+  const reduced = useReducedMotion();
   const alternateLocale = locale === "en" ? "ar" : "en";
+  const { scrollY } = useScroll();
+  const decorY = useTransform(scrollY, [0, 420], [0, reduced ? 0 : 48]);
+  const contentY = useTransform(scrollY, [0, 420], [0, reduced ? 0 : 18]);
 
   return (
     <section
@@ -20,48 +23,64 @@ export function Hero() {
       className="relative min-h-[100svh] flex items-center bg-soft-white overflow-hidden"
       aria-labelledby="hero-heading"
     >
-      <div
+      <motion.div
         className="absolute inset-0 pointer-events-none"
+        style={{ y: decorY }}
         aria-hidden="true"
       >
         <div className="absolute top-0 end-0 w-[55%] h-full bg-beige/60" />
-        <div className="absolute top-24 start-0 w-px h-32 bg-gold/40" />
-        <div className="absolute bottom-32 end-[20%] w-24 h-px bg-burgundy/20" />
-      </div>
+        <motion.div
+          className="absolute top-24 start-0 w-px h-32 origin-top bg-gold/40"
+          initial={reduced ? false : { scaleY: 0 }}
+          animate={{ scaleY: 1 }}
+          transition={{ duration: 1, delay: 0.45, ease: easeOutExpo }}
+        />
+        <motion.div
+          className="absolute bottom-32 end-[20%] h-px w-24 origin-start bg-burgundy/20"
+          initial={reduced ? false : { scaleX: 0 }}
+          animate={{ scaleX: 1 }}
+          transition={{ duration: 0.9, delay: 0.7, ease: easeOutExpo }}
+        />
+      </motion.div>
 
-      <div className="relative mx-auto max-w-7xl px-6 lg:px-8 pt-32 md:pt-40 pb-24 w-full">
+      <motion.div
+        className="relative mx-auto max-w-7xl px-6 lg:px-8 pt-32 md:pt-40 pb-24 w-full"
+        style={{ y: contentY }}
+      >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-12 items-end">
           <div className="lg:col-span-7">
-            <motion.div
-              initial={hydrated ? { opacity: 0, y: 32 } : false}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <h1
+            <div className="overflow-hidden">
+              <motion.h1
                 id="hero-heading"
                 className={cn(
                   "text-[clamp(2.6rem,6.5vw,5.25rem)] leading-[1.1] tracking-tight text-charcoal",
                   locale === "ar" ? "font-arabic" : "font-display",
                 )}
+                initial={reduced ? false : { y: "108%", opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ duration: reduced ? 0 : 0.9, ease: easeOutExpo }}
               >
                 {profile.name[locale]}
-              </h1>
-              <p
-                className={cn(
-                  "mt-4 text-[clamp(1.4rem,2.8vw,2.1rem)] text-burgundy/80 leading-snug",
-                  alternateLocale === "ar" ? "font-arabic" : "font-display",
-                )}
-                lang={alternateLocale}
-                dir={alternateLocale === "ar" ? "rtl" : "ltr"}
-              >
-                {profile.name[alternateLocale]}
-              </p>
-            </motion.div>
+              </motion.h1>
+            </div>
+            <motion.p
+              className={cn(
+                "mt-4 text-[clamp(1.4rem,2.8vw,2.1rem)] text-burgundy/80 leading-snug",
+                alternateLocale === "ar" ? "font-arabic" : "font-display",
+              )}
+              lang={alternateLocale}
+              dir={alternateLocale === "ar" ? "rtl" : "ltr"}
+              initial={reduced ? false : { opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.12, ease: easeOutExpo }}
+            >
+              {profile.name[alternateLocale]}
+            </motion.p>
 
             <motion.p
-              initial={hydrated ? { opacity: 0, y: 20 } : false}
+              initial={reduced ? false : { opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.7, delay: 0.22, ease: easeOutExpo }}
               className="mt-8 text-lg md:text-xl text-charcoal/80 max-w-2xl leading-relaxed"
             >
               <span className="text-burgundy font-medium">
@@ -74,9 +93,9 @@ export function Hero() {
             </motion.p>
 
             <motion.div
-              initial={hydrated ? { opacity: 0, y: 16 } : false}
+              initial={reduced ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
+              transition={{ duration: 0.6, delay: 0.34, ease: easeOutExpo }}
               className="mt-12 flex flex-wrap items-center gap-4"
             >
               <Button href="#projects" variant="primary" size="lg">
@@ -103,13 +122,19 @@ export function Hero() {
           </div>
 
           <motion.div
-            initial={hydrated ? { opacity: 0, x: 24 } : false}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            initial={reduced ? false : { opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.28, ease: easeOutExpo }}
             className="lg:col-span-5"
           >
             <div className="relative border border-charcoal/8 bg-soft-white/80 p-8 md:p-11">
-              <div className="absolute top-0 start-0 w-8 h-8 border-t-2 border-s-2 border-burgundy" aria-hidden="true" />
+              <motion.div
+                className="absolute top-0 start-0 h-8 w-8 border-t-2 border-s-2 border-burgundy"
+                aria-hidden="true"
+                initial={reduced ? false : { opacity: 0, scale: 0.7 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.5, duration: 0.5, ease: easeOutExpo }}
+              />
               <p className="text-sm font-medium tracking-[0.18em] uppercase text-charcoal/60 mb-7">
                 {locale === "en" ? "Professional Focus" : "التركيز المهني"}
               </p>
@@ -117,9 +142,9 @@ export function Hero() {
                 {focusAreas.map((area, i) => (
                   <motion.li
                     key={area.en}
-                    initial={hydrated ? { opacity: 0, x: 12 } : false}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.4 + i * 0.06 }}
+                    initial={reduced ? false : { opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.42 + i * 0.07, duration: 0.5, ease: easeOutExpo }}
                     className="flex items-start gap-3 group"
                   >
                     <span className="mt-3 h-px w-4 bg-gold/50 group-hover:w-6 transition-all duration-300 shrink-0" />
@@ -135,16 +160,21 @@ export function Hero() {
 
         <motion.a
           href="#about"
-          initial={hydrated ? { opacity: 0 } : false}
+          initial={reduced ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1 }}
+          transition={{ delay: 1, duration: 0.6 }}
           className="absolute bottom-6 md:bottom-8 start-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-charcoal/40 hover:text-burgundy transition-colors"
           aria-label={t.hero.scroll}
         >
           <span className="text-xs tracking-[0.2em] uppercase">{t.hero.scroll}</span>
-          <ArrowDown className="h-4 w-4 animate-bounce" aria-hidden="true" />
+          <motion.span
+            animate={reduced ? undefined : { y: [0, 6, 0] }}
+            transition={reduced ? undefined : { duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+          >
+            <ArrowDown className="h-4 w-4" aria-hidden="true" />
+          </motion.span>
         </motion.a>
-      </div>
+      </motion.div>
     </section>
   );
 }

@@ -184,7 +184,7 @@ export function ProjectDetail({
                     {project.scope.map((item, i) => (
                       <li
                         key={item.title.en}
-                        className="rounded-xl border border-charcoal/8 bg-beige/40 p-6"
+                        className="rounded-xl border border-charcoal/8 bg-beige/40 p-6 transition-transform duration-300 hover:-translate-y-1"
                       >
                         <span className="font-display text-gold text-lg">
                           {String(i + 1).padStart(2, "0")}

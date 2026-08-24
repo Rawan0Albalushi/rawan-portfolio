@@ -1,13 +1,16 @@
 "use client";
 
+import { motion, useReducedMotion } from "motion/react";
 import { AnimatedSection, FadeIn } from "@/components/ui/AnimatedSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PlaceholderBadge } from "@/components/ui/LanguageToggle";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { experience } from "@/lib/data/experience";
+import { easeOutExpo, inView } from "@/lib/motion";
 
 export function Experience() {
   const { t, locale } = useLanguage();
+  const reduced = useReducedMotion();
 
   return (
     <AnimatedSection
@@ -22,18 +25,26 @@ export function Experience() {
           heading={t.experience.heading}
         />
         <div className="relative">
-          <div
-            className="absolute start-[7px] md:start-[11px] top-2 bottom-2 w-px bg-burgundy/15"
+          <motion.div
+            className="absolute start-[7px] md:start-[11px] top-2 bottom-2 w-px origin-top bg-burgundy/15"
             aria-hidden="true"
+            initial={reduced ? false : { scaleY: 0 }}
+            whileInView={{ scaleY: 1 }}
+            viewport={inView}
+            transition={{ duration: 1.15, ease: easeOutExpo }}
           />
 
           <div className="space-y-16 md:space-y-20">
             {experience.map((item, index) => (
-              <FadeIn key={item.id} delay={index * 0.08}>
-                <article className="relative ps-12 md:ps-16">
-                  <span
-                    className="absolute start-0 top-1.5 h-[15px] w-[15px] md:h-[23px] md:w-[23px] rounded-full border-2 border-burgundy bg-soft-white"
+              <FadeIn key={item.id} delay={index * 0.06}>
+                <article className="group relative ps-12 md:ps-16">
+                  <motion.span
+                    className="absolute start-0 top-1.5 h-[15px] w-[15px] md:h-[23px] md:w-[23px] rounded-full border-2 border-burgundy bg-soft-white transition-transform duration-300 group-hover:scale-110"
                     aria-hidden="true"
+                    initial={reduced ? false : { scale: 0.4, opacity: 0 }}
+                    whileInView={{ scale: 1, opacity: 1 }}
+                    viewport={inView}
+                    transition={{ duration: 0.45, delay: 0.08, ease: easeOutExpo }}
                   />
 
                   <div className="flex flex-wrap items-start justify-between gap-4 mb-5">
@@ -82,7 +93,7 @@ export function Experience() {
                       {item.technologies.map((tech) => (
                         <span
                           key={tech}
-                          className="px-3 py-1.5 text-xs tracking-wide uppercase border border-charcoal/10 text-charcoal/60"
+                          className="px-3 py-1.5 text-xs tracking-wide uppercase border border-charcoal/10 text-charcoal/60 transition-colors duration-300 hover:border-burgundy/30 hover:text-burgundy"
                         >
                           {tech}
                         </span>
