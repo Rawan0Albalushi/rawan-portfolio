@@ -15,7 +15,7 @@ export function Experience() {
   return (
     <AnimatedSection
       id="experience"
-      className="py-28 md:py-36 lg:py-40 bg-soft-white"
+      className="pt-28 pb-44 md:pt-36 md:pb-52 lg:pt-40 lg:pb-56 section-surface section-surface-contrast [--section-fill:var(--soft-white)] [--section-to:var(--dark-burgundy)]"
       aria-labelledby="experience-heading"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-8">

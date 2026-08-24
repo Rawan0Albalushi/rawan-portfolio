@@ -1,7 +1,14 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { ArrowDown, Download } from "lucide-react";
+import { useState } from "react";
+import {
+  motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "motion/react";
+import { Download } from "lucide-react";
 import { useLanguage, useLocalized } from "@/lib/i18n/LanguageProvider";
 import { profile, focusAreas } from "@/lib/data/profile";
 import { Button } from "@/components/ui/Button";
@@ -16,11 +23,16 @@ export function Hero() {
   const { scrollY } = useScroll();
   const decorY = useTransform(scrollY, [0, 420], [0, reduced ? 0 : 48]);
   const contentY = useTransform(scrollY, [0, 420], [0, reduced ? 0 : 18]);
+  const [scrollHintVisible, setScrollHintVisible] = useState(true);
+
+  useMotionValueEvent(scrollY, "change", (y) => {
+    setScrollHintVisible(y < 56);
+  });
 
   return (
     <section
       id="hero"
-      className="relative min-h-[100svh] flex items-center bg-soft-white overflow-hidden"
+      className="relative min-h-[100svh] flex items-center section-surface overflow-hidden [--section-fill:var(--soft-white)] [--section-to:var(--beige)]"
       aria-labelledby="hero-heading"
     >
       <motion.div
@@ -158,21 +170,41 @@ export function Hero() {
           </motion.div>
         </div>
 
+      </motion.div>
+
+      <motion.div
+        className="pointer-events-none fixed inset-x-0 bottom-8 z-40 flex justify-center md:bottom-10"
+        initial={reduced ? false : { opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.1, duration: 0.7, ease: easeOutExpo }}
+      >
         <motion.a
           href="#about"
-          initial={reduced ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1, duration: 0.6 }}
-          className="absolute bottom-6 md:bottom-8 start-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-charcoal/40 hover:text-burgundy transition-colors"
           aria-label={t.hero.scroll}
+          animate={{
+            opacity: scrollHintVisible ? 1 : 0,
+            y: scrollHintVisible ? 0 : 18,
+          }}
+          transition={{ duration: 0.32, ease: easeOutExpo }}
+          className={cn(
+            "pointer-events-auto flex items-center justify-center text-burgundy/70 transition-colors hover:text-burgundy",
+            !scrollHintVisible && "pointer-events-none",
+          )}
         >
-          <span className="text-xs tracking-[0.2em] uppercase">{t.hero.scroll}</span>
-          <motion.span
-            animate={reduced ? undefined : { y: [0, 6, 0] }}
-            transition={reduced ? undefined : { duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+          <span
+            className="relative h-12 w-7 rounded-full border-[1.5px] border-current"
+            aria-hidden="true"
           >
-            <ArrowDown className="h-4 w-4" aria-hidden="true" />
-          </motion.span>
+            <motion.span
+              className="absolute left-1/2 top-2.5 h-1.5 w-1 -translate-x-1/2 rounded-full bg-current"
+              animate={
+                reduced || !scrollHintVisible
+                  ? { y: 0, opacity: 1 }
+                  : { y: [0, 14, 0], opacity: [1, 0.2, 1] }
+              }
+              transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+            />
+          </span>
         </motion.a>
       </motion.div>
     </section>
