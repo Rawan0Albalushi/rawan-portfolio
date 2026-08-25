@@ -50,7 +50,7 @@ export function Footer() {
                 <StaggerItem key={link.id}>
                   <a
                     href={link.href}
-                    className="inline-flex items-center gap-2 text-base text-soft-white/80 hover:text-soft-white transition-colors group"
+                    className="inline-flex items-center gap-2 text-base text-soft-white/80 hover:text-soft-white transition-colors group link-draw"
                     {...(link.placeholder
                       ? { "aria-disabled": true, onClick: (e) => e.preventDefault() }
                       : {})}

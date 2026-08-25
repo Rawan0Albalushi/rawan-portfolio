@@ -31,7 +31,7 @@ export function About() {
           </div>
 
           <div className="lg:col-span-7 space-y-10">
-            <FadeIn>
+            <FadeIn intensity="cinematic">
               <p
                 id="about-heading"
                 className="text-lg md:text-xl text-charcoal/85 leading-relaxed"

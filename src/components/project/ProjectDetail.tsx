@@ -4,6 +4,8 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { FadeIn } from "@/components/ui/AnimatedSection";
 import { PlaceholderBadge } from "@/components/ui/LanguageToggle";
+import { MaskReveal } from "@/components/motion/MaskReveal";
+import { Magnetic } from "@/components/motion/Magnetic";
 import { ProjectVideo } from "@/components/project/ProjectVideo";
 import {
   getHostname,
@@ -83,15 +85,17 @@ export function ProjectDetail({
 
           {project.liveUrl && (
             <FadeIn delay={0.08} className="lg:col-span-4 lg:justify-self-end">
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-sm bg-burgundy px-6 py-3.5 text-base font-medium text-soft-white hover:bg-dark-burgundy transition-colors"
-              >
-                {t.project.visitLive}
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </a>
+              <Magnetic>
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-sm bg-burgundy px-6 py-3.5 text-base font-medium text-soft-white hover:bg-dark-burgundy transition-colors"
+                >
+                  {t.project.visitLive}
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </Magnetic>
               {hostname && (
                 <p className="mt-2 text-sm text-charcoal/50 tracking-wide">
                   {hostname}
@@ -103,18 +107,20 @@ export function ProjectDetail({
 
         {project.video && (
           <FadeIn delay={0.1}>
-            <ProjectMediaFrame
-              frame={getProjectMediaFrame(project)}
-              url={project.liveUrl}
-              mediaClassName="aspect-[16/10] md:aspect-[16/9]"
-            >
-              <ProjectVideo
-                src={project.video}
-                poster={project.poster}
-                title={project.title[locale]}
-                objectFit={project.videoFit ?? "contain"}
-              />
-            </ProjectMediaFrame>
+            <MaskReveal>
+              <ProjectMediaFrame
+                frame={getProjectMediaFrame(project)}
+                url={project.liveUrl}
+                mediaClassName="aspect-[16/10] md:aspect-[16/9]"
+              >
+                <ProjectVideo
+                  src={project.video}
+                  poster={project.poster}
+                  title={project.title[locale]}
+                  objectFit={project.videoFit ?? "contain"}
+                />
+              </ProjectMediaFrame>
+            </MaskReveal>
           </FadeIn>
         )}
 
@@ -251,15 +257,17 @@ export function ProjectDetail({
                       {project.title[locale]}
                     </p>
                   </div>
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-sm bg-burgundy px-6 py-3.5 text-base font-medium text-soft-white hover:bg-dark-burgundy transition-colors"
-                  >
-                    {t.project.visitLive}
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </a>
+                  <Magnetic>
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 rounded-sm bg-burgundy px-6 py-3.5 text-base font-medium text-soft-white hover:bg-dark-burgundy transition-colors"
+                    >
+                      {t.project.visitLive}
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  </Magnetic>
                 </div>
               </FadeIn>
             )}

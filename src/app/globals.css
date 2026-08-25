@@ -43,6 +43,11 @@ html {
   scroll-padding-top: 6rem;
 }
 
+html.lenis,
+html.lenis-smooth {
+  scroll-behavior: auto;
+}
+
 html[dir="rtl"] {
   font-size: 17.25px;
 }
@@ -196,6 +201,91 @@ body {
   transform: translateX(120%);
 }
 
+[dir="rtl"] .btn-shine::after {
+  transform: translateX(120%);
+}
+
+[dir="rtl"] .btn-shine:hover::after {
+  transform: translateX(-120%);
+}
+
+.split-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.split-word-inner {
+  display: inline-block;
+  will-change: transform;
+}
+
+.mask-reveal {
+  display: block;
+}
+
+.link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0 1px;
+  transition:
+    color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link-draw:hover {
+  background-size: 100% 1px;
+}
+
+[dir="rtl"] .link-draw {
+  background-position: 100% 100%;
+}
+
+.input-field {
+  position: relative;
+}
+
+.input-field input,
+.input-field textarea {
+  transition:
+    border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.input-field input:hover,
+.input-field textarea:hover {
+  border-color: color-mix(in srgb, var(--burgundy) 28%, transparent);
+}
+
+.input-field input:focus,
+.input-field textarea:focus {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--burgundy) 12%, transparent);
+}
+
+[data-horizontal] .horizontal-viewport {
+  overflow: hidden;
+}
+
+[data-horizontal] .horizontal-track {
+  display: flex;
+  width: max-content;
+  flex-direction: row;
+  gap: 2rem;
+  padding-inline: max(2rem, calc((100vw - 80rem) / 2 + 2rem));
+}
+
+[data-horizontal] .horizontal-item {
+  width: min(32rem, 55vw);
+  flex-shrink: 0;
+}
+
+[data-horizontal] .horizontal-progress {
+  display: block;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -208,5 +298,12 @@ body {
 
   .btn-shine::after {
     display: none;
+  }
+
+  .split-word-inner,
+  .mask-reveal,
+  .horizontal-track {
+    transform: none !important;
+    clip-path: none !important;
   }
 }

@@ -55,7 +55,7 @@ export function Contact() {
                 </p>
                 <a
                   href={`mailto:${profile.email}`}
-                  className="inline-flex items-center gap-2.5 text-burgundy hover:text-dark-burgundy hover:translate-x-0.5 rtl:hover:-translate-x-0.5 transition-all duration-300 font-medium"
+                  className="link-draw inline-flex items-center gap-2.5 text-burgundy hover:text-dark-burgundy transition-colors duration-300 font-medium"
                 >
                   <Mail className="h-5 w-5" aria-hidden="true" />
                   {profile.email}
@@ -68,7 +68,7 @@ export function Contact() {
                 </p>
                 <a
                   href={profile.phoneHref}
-                  className="inline-flex items-center gap-2.5 text-burgundy hover:text-dark-burgundy hover:translate-x-0.5 rtl:hover:-translate-x-0.5 transition-all duration-300 font-medium"
+                  className="link-draw inline-flex items-center gap-2.5 text-burgundy hover:text-dark-burgundy transition-colors duration-300 font-medium"
                   dir="ltr"
                 >
                   <Phone className="h-5 w-5" aria-hidden="true" />
@@ -95,7 +95,7 @@ export function Contact() {
               aria-labelledby="contact-heading"
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-7">
-                <div>
+                <div className="input-field">
                   <label
                     htmlFor="contact-name"
                     className="block text-sm tracking-wide uppercase text-charcoal/60 mb-2.5"
@@ -112,7 +112,7 @@ export function Contact() {
                     placeholder={t.contact.formName}
                   />
                 </div>
-                <div>
+                <div className="input-field">
                   <label
                     htmlFor="contact-email"
                     className="block text-sm tracking-wide uppercase text-charcoal/60 mb-2.5"
@@ -131,7 +131,7 @@ export function Contact() {
                 </div>
               </div>
 
-              <div className="mb-8">
+              <div className="input-field mb-8">
                 <label
                   htmlFor="contact-message"
                   className="block text-sm tracking-wide uppercase text-charcoal/60 mb-2.5"

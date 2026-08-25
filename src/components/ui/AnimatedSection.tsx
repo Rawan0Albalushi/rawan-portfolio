@@ -1,8 +1,9 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { useRef } from "react";
+import { DURATION, EASE, gsap, isFinePointer, useGSAP } from "@/lib/gsap";
+import { usePrefersReducedMotion } from "@/lib/hooks/usePrefersReducedMotion";
 import { cn } from "@/lib/utils/cn";
-import { easeOutExpo, fadeUp, inView, stagger } from "@/lib/motion";
 
 type AnimatedSectionProps = React.ComponentPropsWithoutRef<"section">;
 
@@ -23,6 +24,7 @@ type FadeInProps = {
   className?: string;
   delay?: number;
   y?: number;
+  intensity?: "subtle" | "cinematic";
 };
 
 export function FadeIn({
@@ -30,19 +32,41 @@ export function FadeIn({
   className,
   delay = 0,
   y = 28,
+  intensity = "subtle",
 }: FadeInProps) {
-  const reduced = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const reduced = usePrefersReducedMotion();
+  const distance = intensity === "cinematic" ? y : Math.min(y, 22);
+
+  useGSAP(
+    () => {
+      const el = ref.current;
+      if (!el || reduced) return;
+
+      gsap.fromTo(
+        el,
+        { autoAlpha: 0, y: distance },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: intensity === "cinematic" ? DURATION.cinematic : DURATION.base,
+          delay,
+          ease: EASE.out,
+          scrollTrigger: {
+            trigger: el,
+            start: "top 88%",
+            once: true,
+          },
+        },
+      );
+    },
+    { dependencies: [delay, distance, intensity, reduced] },
+  );
 
   return (
-    <motion.div
-      className={className}
-      initial={reduced ? false : { opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={inView}
-      transition={{ duration: reduced ? 0 : 0.7, delay: reduced ? 0 : delay, ease: easeOutExpo }}
-    >
+    <div ref={ref} className={className}>
       {children}
-    </motion.div>
+    </div>
   );
 }
 
@@ -53,26 +77,41 @@ type StaggerProps = {
 };
 
 export function Stagger({ children, className, delay = 0.04 }: StaggerProps) {
-  const reduced = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const reduced = usePrefersReducedMotion();
 
-  return (
-    <motion.div
-      className={className}
-      initial={reduced ? "show" : "hidden"}
-      whileInView="show"
-      viewport={inView}
-      variants={{
-        hidden: stagger.hidden,
-        show: {
-          transition: {
-            staggerChildren: reduced ? 0 : 0.09,
-            delayChildren: reduced ? 0 : delay,
+  useGSAP(
+    () => {
+      const el = ref.current;
+      if (!el || reduced) return;
+      const items = el.querySelectorAll<HTMLElement>("[data-stagger-item]");
+      if (items.length === 0) return;
+
+      gsap.fromTo(
+        items,
+        { autoAlpha: 0, y: 28 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.8,
+          stagger: 0.1,
+          delay,
+          ease: EASE.out,
+          scrollTrigger: {
+            trigger: el,
+            start: "top 82%",
+            once: true,
           },
         },
-      }}
-    >
+      );
+    },
+    { dependencies: [delay, reduced] },
+  );
+
+  return (
+    <div ref={ref} className={className}>
       {children}
-    </motion.div>
+    </div>
   );
 }
 
@@ -83,15 +122,10 @@ export function StaggerItem({
   children: React.ReactNode;
   className?: string;
 }) {
-  const reduced = useReducedMotion();
-
   return (
-    <motion.div
-      className={className}
-      variants={reduced ? { hidden: fadeUp.show, show: fadeUp.show } : fadeUp}
-    >
+    <div data-stagger-item className={className}>
       {children}
-    </motion.div>
+    </div>
   );
 }
 
@@ -104,15 +138,31 @@ export function HoverLift({
   className?: string;
   y?: number;
 }) {
-  const reduced = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const reduced = usePrefersReducedMotion();
+
+  useGSAP(
+    () => {
+      const el = ref.current;
+      if (!el || reduced || !isFinePointer()) return;
+
+      const yTo = gsap.quickTo(el, "y", { duration: 0.45, ease: EASE.out });
+      const onEnter = () => yTo(y);
+      const onLeave = () => yTo(0);
+
+      el.addEventListener("mouseenter", onEnter);
+      el.addEventListener("mouseleave", onLeave);
+      return () => {
+        el.removeEventListener("mouseenter", onEnter);
+        el.removeEventListener("mouseleave", onLeave);
+      };
+    },
+    { dependencies: [reduced, y] },
+  );
 
   return (
-    <motion.div
-      className={cn("h-full", className)}
-      whileHover={reduced ? undefined : { y }}
-      transition={{ duration: 0.4, ease: easeOutExpo }}
-    >
+    <div ref={ref} className={cn("h-full", className)}>
       {children}
-    </motion.div>
+    </div>
   );
 }

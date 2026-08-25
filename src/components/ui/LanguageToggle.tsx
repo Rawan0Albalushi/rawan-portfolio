@@ -28,7 +28,7 @@ export function LanguageToggle({
           type="button"
           onClick={() => setLocale(code)}
           className={cn(
-            "relative inline-flex items-center justify-center h-9 min-w-9 px-3 text-[0.7rem] font-medium tracking-[0.14em] leading-none rounded-full transition-colors duration-200",
+            "relative inline-flex items-center justify-center h-9 min-w-9 px-3 text-[0.7rem] font-medium tracking-[0.14em] leading-none rounded-full transition-all duration-200 active:scale-[0.96]",
             locale === code ? "text-soft-white" : "text-charcoal/55 hover:text-charcoal",
             code === "ar" && "font-arabic tracking-normal text-[0.9rem] leading-none",
           )}

@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useLenis } from "lenis/react";
 import {
   motion,
   AnimatePresence,
@@ -19,11 +20,13 @@ import { profile } from "@/lib/data/profile";
 import { getCaseStudies } from "@/lib/data/projects";
 import { useActiveSection } from "@/lib/hooks/useActiveSection";
 import { LanguageToggle } from "@/components/ui/LanguageToggle";
+import { Magnetic } from "@/components/motion/Magnetic";
 
 export function Header() {
   const { t, locale } = useLanguage();
   const pathname = usePathname();
   const reduced = useReducedMotion();
+  const lenis = useLenis();
   const menuId = useId();
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const { scrollY } = useScroll();
@@ -48,15 +51,24 @@ export function Header() {
   });
 
   useEffect(() => {
-    setScrolled(window.scrollY > 16);
+    const frame = requestAnimationFrame(() => {
+      setScrolled(window.scrollY > 16);
+    });
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
+    if (mobileOpen) {
+      lenis?.stop();
+    } else {
+      lenis?.start();
+    }
     return () => {
       document.body.style.overflow = "";
+      lenis?.start();
     };
-  }, [mobileOpen]);
+  }, [mobileOpen, lenis]);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -73,7 +85,8 @@ export function Header() {
   }, [mobileOpen]);
 
   useEffect(() => {
-    setMobileOpen(false);
+    const frame = requestAnimationFrame(() => setMobileOpen(false));
+    return () => cancelAnimationFrame(frame);
   }, [pathname]);
 
   return (
@@ -182,12 +195,14 @@ export function Header() {
                   </a>
                 )}
 
-                <a
-                  href={hashHref("#contact")}
-                  className="hidden xl:inline-flex items-center h-10 px-4 rounded-full bg-burgundy text-soft-white text-[0.82rem] font-medium tracking-wide whitespace-nowrap transition-colors duration-300 hover:bg-dark-burgundy"
-                >
-                  {t.nav.contact}
-                </a>
+                <Magnetic className="hidden xl:inline-flex" strength={0.4}>
+                  <a
+                    href={hashHref("#contact")}
+                    className="hidden xl:inline-flex items-center h-10 px-4 rounded-full bg-burgundy text-soft-white text-[0.82rem] font-medium tracking-wide whitespace-nowrap transition-colors duration-300 hover:bg-dark-burgundy"
+                  >
+                    {t.nav.contact}
+                  </a>
+                </Magnetic>
 
                 <button
                   ref={menuButtonRef}
@@ -199,9 +214,9 @@ export function Header() {
                   aria-label={mobileOpen ? t.common.closeMenu : t.common.openMenu}
                 >
                   {mobileOpen ? (
-                    <X className="h-5 w-5" />
+                    <X className="h-5 w-5 transition-transform duration-300" />
                   ) : (
-                    <Menu className="h-5 w-5" />
+                    <Menu className="h-5 w-5 transition-transform duration-300" />
                   )}
                 </button>
               </div>
@@ -222,6 +237,7 @@ export function Header() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.28, ease: easeOutExpo }}
             className="fixed inset-0 z-40 xl:hidden bg-soft-white/92 backdrop-blur-xl"
+            data-lenis-prevent
           >
             <div className="flex h-full flex-col px-6 pt-28 pb-8 overflow-y-auto">
               <nav
@@ -234,7 +250,17 @@ export function Header() {
                     <motion.a
                       key={item.id}
                       href={hashHref(item.href)}
-                      onClick={() => setMobileOpen(false)}
+                      onClick={(event) => {
+                        setMobileOpen(false);
+                        const href = event.currentTarget.getAttribute("href");
+                        const hash = href?.slice(href.indexOf("#"));
+                        if (!hash || hash === href) return;
+                        event.preventDefault();
+                        requestAnimationFrame(() => {
+                          lenis?.start();
+                          lenis?.scrollTo(hash, { offset: -96, duration: 1.15 });
+                        });
+                      }}
                       initial={reduced ? false : { opacity: 0, y: 12 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{

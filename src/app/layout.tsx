@@ -62,7 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       dir="ltr"
-      className={`${cormorant.variable} ${outfit.variable} ${ibmPlexArabic.variable} h-full scroll-smooth`}
+      className={`${cormorant.variable} ${outfit.variable} ${ibmPlexArabic.variable} h-full`}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col bg-soft-white text-charcoal font-body">

@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
-import { AnimatedSection, FadeIn, Stagger, StaggerItem } from "@/components/ui/AnimatedSection";
+import { MaskReveal } from "@/components/motion/MaskReveal";
+import { Magnetic } from "@/components/motion/Magnetic";
+import { AnimatedSection, FadeIn, HoverLift, Stagger, StaggerItem } from "@/components/ui/AnimatedSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PlaceholderBadge } from "@/components/ui/LanguageToggle";
 import { ProjectVideo } from "@/components/project/ProjectVideo";
@@ -127,40 +128,38 @@ function FeaturedProject({
           className="group/media block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-burgundy"
           aria-label={`${t.projects.viewProject}: ${project.title[locale]}`}
         >
-          <ProjectMediaFrame
-            frame={frame}
-            url={project.liveUrl}
-            className="transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/media:-translate-y-1 group-hover/media:shadow-[0_36px_80px_-22px_rgba(31,31,31,0.5)]"
-          >
-            {project.video ? (
-              <motion.div
-                className="h-full w-full"
-                whileHover={{ scale: 1.015 }}
-                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <ProjectVideo
-                  src={project.video}
-                  poster={project.poster}
-                  title={project.title[locale]}
-                  objectFit={project.videoFit ?? "contain"}
-                  preload="auto"
-                  className="h-full"
-                />
-              </motion.div>
-            ) : (
-              <div className="flex h-full items-center justify-center text-soft-white/30">
-                {project.title[locale]}
-              </div>
-            )}
-            <div
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10 opacity-80 transition-opacity duration-500 group-hover/media:opacity-100"
-              aria-hidden="true"
-            />
-            <span className="pointer-events-none absolute bottom-5 start-5 inline-flex items-center gap-2 rounded-sm bg-soft-white/95 px-3.5 py-2 text-sm font-medium text-charcoal opacity-0 translate-y-1 transition-all duration-500 group-hover/media:opacity-100 group-hover/media:translate-y-0">
-              {t.projects.preview}
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </span>
-          </ProjectMediaFrame>
+          <MaskReveal>
+            <ProjectMediaFrame
+              frame={frame}
+              url={project.liveUrl}
+              className="transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/media:-translate-y-1 group-hover/media:shadow-[0_36px_80px_-22px_rgba(31,31,31,0.5)]"
+            >
+              {project.video ? (
+                <div className="media-zoom h-full w-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/media:scale-[1.03]">
+                  <ProjectVideo
+                    src={project.video}
+                    poster={project.poster}
+                    title={project.title[locale]}
+                    objectFit={project.videoFit ?? "contain"}
+                    preload="auto"
+                    className="h-full"
+                  />
+                </div>
+              ) : (
+                <div className="flex h-full items-center justify-center text-soft-white/30">
+                  {project.title[locale]}
+                </div>
+              )}
+              <div
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10 opacity-80 transition-opacity duration-500 group-hover/media:opacity-100"
+                aria-hidden="true"
+              />
+              <span className="pointer-events-none absolute bottom-5 start-5 inline-flex items-center gap-2 rounded-sm bg-soft-white/95 px-3.5 py-2 text-sm font-medium text-charcoal opacity-0 translate-y-1 transition-all duration-500 group-hover/media:opacity-100 group-hover/media:translate-y-0">
+                {t.projects.preview}
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </span>
+            </ProjectMediaFrame>
+          </MaskReveal>
         </Link>
 
         <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
@@ -194,13 +193,15 @@ function FeaturedProject({
             </div>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link
-                href={href}
-                className="inline-flex items-center gap-2 rounded-sm bg-burgundy px-5 py-3 text-base font-medium text-soft-white hover:bg-dark-burgundy transition-colors"
-              >
-                {t.projects.viewProject}
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
+              <Magnetic>
+                <Link
+                  href={href}
+                  className="inline-flex items-center gap-2 rounded-sm bg-burgundy px-5 py-3 text-base font-medium text-soft-white hover:bg-dark-burgundy transition-colors active:scale-[0.985]"
+                >
+                  {t.projects.viewProject}
+                  <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                </Link>
+              </Magnetic>
               {project.liveUrl && (
                 <a
                   href={project.liveUrl}
@@ -243,7 +244,6 @@ export function ProjectCard({
   variant = "default",
 }: ProjectCardProps) {
   const { t } = useLanguage();
-  const reduced = useReducedMotion();
   const href =
     variant === "case-study"
       ? `/case-studies/${project.slug}`
@@ -252,29 +252,28 @@ export function ProjectCard({
   const frame = getProjectMediaFrame(project);
 
   return (
-    <motion.article
-      whileHover={reduced ? undefined : { y: -6 }}
-      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-      className="group relative h-full"
-    >
+    <HoverLift className="group relative h-full">
+      <article className="h-full">
         <Link
           href={href}
           className="flex h-full flex-col overflow-hidden rounded-2xl border border-charcoal/8 bg-beige/30 hover:bg-beige/60 hover:border-burgundy/20 transition-all duration-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
         >
           {project.video && (
-            <ProjectMediaFrame
-              frame={frame}
-              url={project.liveUrl}
-              compact
-              className="rounded-none border-0 border-b border-charcoal/8 shadow-none"
-            >
-              <ProjectVideo
-                src={project.video}
-                poster={project.poster}
-                title={project.title[locale]}
-                objectFit={project.videoFit ?? "cover"}
-              />
-            </ProjectMediaFrame>
+            <MaskReveal>
+              <ProjectMediaFrame
+                frame={frame}
+                url={project.liveUrl}
+                compact
+                className="rounded-none border-0 border-b border-charcoal/8 shadow-none"
+              >
+                <ProjectVideo
+                  src={project.video}
+                  poster={project.poster}
+                  title={project.title[locale]}
+                  objectFit={project.videoFit ?? "cover"}
+                />
+              </ProjectMediaFrame>
+            </MaskReveal>
           )}
 
           <div className="flex flex-1 flex-col p-8 md:p-9">
@@ -330,7 +329,8 @@ export function ProjectCard({
             </span>
           </div>
         </Link>
-      </motion.article>
+      </article>
+    </HoverLift>
   );
 }
 

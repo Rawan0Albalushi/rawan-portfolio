@@ -1,98 +1,217 @@
 "use client";
 
-import { useState } from "react";
-import {
-  motion,
-  useMotionValueEvent,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "motion/react";
+import { useRef, useState } from "react";
+import { useLenis } from "lenis/react";
 import { Download } from "lucide-react";
+import { useIntroReady } from "@/components/motion/PageReveal";
+import { Parallax } from "@/components/motion/Parallax";
+import { SplitReveal } from "@/components/motion/SplitReveal";
+import { Button } from "@/components/ui/Button";
+import { DURATION, EASE, gsap, originInlineStart, useGSAP } from "@/lib/gsap";
 import { useLanguage, useLocalized } from "@/lib/i18n/LanguageProvider";
 import { profile, focusAreas } from "@/lib/data/profile";
-import { Button } from "@/components/ui/Button";
+import { usePrefersReducedMotion } from "@/lib/hooks/usePrefersReducedMotion";
 import { cn } from "@/lib/utils/cn";
-import { easeOutExpo } from "@/lib/motion";
 
 export function Hero() {
-  const { t, locale } = useLanguage();
+  const { t, locale, dir } = useLanguage();
   const tagline = useLocalized(profile.tagline);
-  const reduced = useReducedMotion();
+  const reduced = usePrefersReducedMotion();
+  const introReady = useIntroReady();
   const alternateLocale = locale === "en" ? "ar" : "en";
-  const { scrollY } = useScroll();
-  const decorY = useTransform(scrollY, [0, 420], [0, reduced ? 0 : 48]);
-  const contentY = useTransform(scrollY, [0, 420], [0, reduced ? 0 : 18]);
   const [scrollHintVisible, setScrollHintVisible] = useState(true);
 
-  useMotionValueEvent(scrollY, "change", (y) => {
-    setScrollHintVisible(y < 56);
+  const sectionRef = useRef<HTMLElement>(null);
+  const altRef = useRef<HTMLParagraphElement>(null);
+  const taglineRef = useRef<HTMLParagraphElement>(null);
+  const actionsRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const cornerRef = useRef<HTMLDivElement>(null);
+  const itemsRef = useRef<HTMLUListElement>(null);
+  const lineVRef = useRef<HTMLDivElement>(null);
+  const lineHRef = useRef<HTMLDivElement>(null);
+  const hintRef = useRef<HTMLDivElement>(null);
+  const hintDotRef = useRef<HTMLSpanElement>(null);
+
+  useLenis((lenis) => {
+    const visible = lenis.scroll < 56;
+    setScrollHintVisible((current) => (current === visible ? current : visible));
   });
+
+  useGSAP(
+    () => {
+      const targets = [
+        altRef.current,
+        taglineRef.current,
+        actionsRef.current,
+        panelRef.current,
+        cornerRef.current,
+        itemsRef.current?.children,
+        lineVRef.current,
+        lineHRef.current,
+        hintRef.current,
+      ];
+
+      if (!introReady) {
+        if (!reduced) gsap.set(targets, { autoAlpha: 0 });
+        return;
+      }
+
+      if (reduced) {
+        gsap.set(targets, { clearProps: "all" });
+        return;
+      }
+
+      const items = itemsRef.current
+        ? Array.from(itemsRef.current.children)
+        : [];
+
+      const timeline = gsap.timeline({ defaults: { ease: EASE.out } });
+
+      timeline
+        .fromTo(
+          altRef.current,
+          { autoAlpha: 0, y: 18 },
+          { autoAlpha: 1, y: 0, duration: 0.7 },
+          0.12,
+        )
+        .fromTo(
+          taglineRef.current,
+          { autoAlpha: 0, y: 20 },
+          { autoAlpha: 1, y: 0, duration: 0.7 },
+          0.22,
+        )
+        .fromTo(
+          actionsRef.current,
+          { autoAlpha: 0, y: 16 },
+          { autoAlpha: 1, y: 0, duration: 0.6 },
+          0.34,
+        )
+        .fromTo(
+          panelRef.current,
+          { autoAlpha: 0, y: 24 },
+          { autoAlpha: 1, y: 0, duration: 0.8 },
+          0.28,
+        )
+        .fromTo(
+          cornerRef.current,
+          { autoAlpha: 0, scale: 0.7 },
+          { autoAlpha: 1, scale: 1, duration: 0.5, ease: EASE.expo },
+          0.5,
+        )
+        .fromTo(
+          items,
+          { autoAlpha: 0, y: 10 },
+          { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.07 },
+          0.42,
+        )
+        .fromTo(
+          lineVRef.current,
+          { scaleY: 0 },
+          { scaleY: 1, duration: 1, ease: EASE.expo },
+          0.45,
+        )
+        .fromTo(
+          lineHRef.current,
+          { scaleX: 0 },
+          {
+            scaleX: 1,
+            duration: 0.9,
+            ease: EASE.expo,
+            transformOrigin: originInlineStart(dir),
+          },
+          0.7,
+        )
+        .fromTo(
+          hintRef.current,
+          { autoAlpha: 0 },
+          { autoAlpha: 1, duration: 0.7 },
+          1.05,
+        );
+
+      if (hintDotRef.current) {
+        gsap.to(hintDotRef.current, {
+          y: 14,
+          opacity: 0.2,
+          duration: 1.5,
+          repeat: -1,
+          yoyo: true,
+          ease: "power1.inOut",
+        });
+      }
+    },
+    { dependencies: [introReady, reduced, dir], scope: sectionRef },
+  );
+
+  useGSAP(
+    () => {
+      if (!hintRef.current) return;
+      gsap.to(hintRef.current, {
+        autoAlpha: scrollHintVisible ? 1 : 0,
+        y: scrollHintVisible ? 0 : 18,
+        duration: DURATION.fast,
+        ease: EASE.out,
+        overwrite: true,
+      });
+    },
+    { dependencies: [scrollHintVisible] },
+  );
 
   return (
     <section
+      ref={sectionRef}
       id="hero"
       className="relative min-h-[100svh] flex items-center section-surface overflow-hidden [--section-fill:var(--soft-white)] [--section-to:var(--beige)]"
       aria-labelledby="hero-heading"
     >
-      <motion.div
+      <Parallax
         className="absolute inset-0 pointer-events-none"
-        style={{ y: decorY }}
-        aria-hidden="true"
+        speed={48}
+        disabledOnMobile={false}
       >
         <div className="absolute top-0 end-0 w-[55%] h-full bg-beige/60" />
-        <motion.div
+        <div
+          ref={lineVRef}
           className="absolute top-24 start-0 w-px h-32 origin-top bg-gold/40"
-          initial={reduced ? false : { scaleY: 0 }}
-          animate={{ scaleY: 1 }}
-          transition={{ duration: 1, delay: 0.45, ease: easeOutExpo }}
+          aria-hidden="true"
         />
-        <motion.div
-          className="absolute bottom-32 end-[20%] h-px w-24 origin-start bg-burgundy/20"
-          initial={reduced ? false : { scaleX: 0 }}
-          animate={{ scaleX: 1 }}
-          transition={{ duration: 0.9, delay: 0.7, ease: easeOutExpo }}
+        <div
+          ref={lineHRef}
+          className="absolute bottom-32 end-[20%] h-px w-24 bg-burgundy/20"
+          aria-hidden="true"
         />
-      </motion.div>
+      </Parallax>
 
-      <motion.div
-        className="relative mx-auto max-w-7xl px-6 lg:px-8 pt-32 md:pt-40 pb-24 w-full"
-        style={{ y: contentY }}
-      >
+      <Parallax className="relative mx-auto max-w-7xl px-6 lg:px-8 pt-32 md:pt-40 pb-24 w-full" speed={18}>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-12 items-end">
           <div className="lg:col-span-7">
-            <div className="overflow-hidden">
-              <motion.h1
-                id="hero-heading"
-                className={cn(
-                  "text-[clamp(2.6rem,6.5vw,5.25rem)] leading-[1.1] tracking-tight text-charcoal",
-                  locale === "ar" ? "font-arabic" : "font-display",
-                )}
-                initial={reduced ? false : { y: "108%", opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: reduced ? 0 : 0.9, ease: easeOutExpo }}
-              >
-                {profile.name[locale]}
-              </motion.h1>
-            </div>
-            <motion.p
+            <h1
+              id="hero-heading"
+              className={cn(
+                "text-[clamp(2.6rem,6.5vw,5.25rem)] leading-[1.1] tracking-tight text-charcoal",
+                locale === "ar" ? "font-arabic" : "font-display",
+              )}
+            >
+              <SplitReveal
+                text={profile.name[locale]}
+                animate={introReady && !reduced}
+                once={false}
+              />
+            </h1>
+            <p
+              ref={altRef}
               className={cn(
                 "mt-4 text-[clamp(1.4rem,2.8vw,2.1rem)] text-burgundy/80 leading-snug",
                 alternateLocale === "ar" ? "font-arabic" : "font-display",
               )}
               lang={alternateLocale}
               dir={alternateLocale === "ar" ? "rtl" : "ltr"}
-              initial={reduced ? false : { opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.12, ease: easeOutExpo }}
             >
               {profile.name[alternateLocale]}
-            </motion.p>
+            </p>
 
-            <motion.p
-              initial={reduced ? false : { opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.22, ease: easeOutExpo }}
+            <p
+              ref={taglineRef}
               className="mt-8 text-lg md:text-xl text-charcoal/80 max-w-2xl leading-relaxed"
             >
               <span className="text-burgundy font-medium">
@@ -102,14 +221,9 @@ export function Hero() {
                 —
               </span>
               {tagline}
-            </motion.p>
+            </p>
 
-            <motion.div
-              initial={reduced ? false : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.34, ease: easeOutExpo }}
-              className="mt-12 flex flex-wrap items-center gap-4"
-            >
+            <div ref={actionsRef} className="mt-12 flex flex-wrap items-center gap-4">
               <Button href="#projects" variant="primary" size="lg">
                 {t.hero.viewWork}
               </Button>
@@ -121,7 +235,7 @@ export function Hero() {
                   external
                   download
                 >
-                  <Download className="h-4 w-4" aria-hidden="true" />
+                  <Download className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5" aria-hidden="true" />
                   {t.hero.downloadCv}
                 </Button>
               ) : (
@@ -130,62 +244,41 @@ export function Hero() {
                   {t.hero.cvPlaceholder}
                 </Button>
               )}
-            </motion.div>
+            </div>
           </div>
 
-          <motion.div
-            initial={reduced ? false : { opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.28, ease: easeOutExpo }}
-            className="lg:col-span-5"
-          >
+          <div ref={panelRef} className="lg:col-span-5">
             <div className="relative border border-charcoal/8 bg-soft-white/80 p-8 md:p-11">
-              <motion.div
+              <div
+                ref={cornerRef}
                 className="absolute top-0 start-0 h-8 w-8 border-t-2 border-s-2 border-burgundy"
                 aria-hidden="true"
-                initial={reduced ? false : { opacity: 0, scale: 0.7 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.5, duration: 0.5, ease: easeOutExpo }}
               />
               <p className="text-sm font-medium tracking-[0.18em] uppercase text-charcoal/60 mb-7">
                 {locale === "en" ? "Professional Focus" : "التركيز المهني"}
               </p>
-              <ul className="space-y-5">
-                {focusAreas.map((area, i) => (
-                  <motion.li
-                    key={area.en}
-                    initial={reduced ? false : { opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.42 + i * 0.07, duration: 0.5, ease: easeOutExpo }}
-                    className="flex items-start gap-3 group"
-                  >
+              <ul ref={itemsRef} className="space-y-5">
+                {focusAreas.map((area) => (
+                  <li key={area.en} className="flex items-start gap-3 group">
                     <span className="mt-3 h-px w-4 bg-gold/50 group-hover:w-6 transition-all duration-300 shrink-0" />
                     <span className="text-base md:text-lg text-charcoal/85 leading-relaxed">
                       {area[locale]}
                     </span>
-                  </motion.li>
+                  </li>
                 ))}
               </ul>
             </div>
-          </motion.div>
+          </div>
         </div>
+      </Parallax>
 
-      </motion.div>
-
-      <motion.div
+      <div
+        ref={hintRef}
         className="pointer-events-none fixed inset-x-0 bottom-8 z-40 flex justify-center md:bottom-10"
-        initial={reduced ? false : { opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.1, duration: 0.7, ease: easeOutExpo }}
       >
-        <motion.a
+        <a
           href="#about"
           aria-label={t.hero.scroll}
-          animate={{
-            opacity: scrollHintVisible ? 1 : 0,
-            y: scrollHintVisible ? 0 : 18,
-          }}
-          transition={{ duration: 0.32, ease: easeOutExpo }}
           className={cn(
             "pointer-events-auto flex items-center justify-center text-burgundy/70 transition-colors hover:text-burgundy",
             !scrollHintVisible && "pointer-events-none",
@@ -195,18 +288,13 @@ export function Hero() {
             className="relative h-12 w-7 rounded-full border-[1.5px] border-current"
             aria-hidden="true"
           >
-            <motion.span
+            <span
+              ref={hintDotRef}
               className="absolute left-1/2 top-2.5 h-1.5 w-1 -translate-x-1/2 rounded-full bg-current"
-              animate={
-                reduced || !scrollHintVisible
-                  ? { y: 0, opacity: 1 }
-                  : { y: [0, 14, 0], opacity: [1, 0.2, 1] }
-              }
-              transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
             />
           </span>
-        </motion.a>
-      </motion.div>
+        </a>
+      </div>
     </section>
   );
 }
