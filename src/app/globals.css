@@ -58,6 +58,10 @@ html[dir="rtl"] {
   font-size: 17.25px;
 }
 
+html[data-locale-pending] body {
+  visibility: hidden;
+}
+
 body {
   background: var(--soft-white);
   color: var(--charcoal);

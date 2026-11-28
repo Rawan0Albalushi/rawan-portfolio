@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { useLenis } from "lenis/react";
 import { Download } from "lucide-react";
-import { useIntroReady } from "@/components/motion/PageReveal";
+import { hasPlayedIntro, useIntroReady } from "@/components/motion/PageReveal";
 import { Parallax } from "@/components/motion/Parallax";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { Button } from "@/components/ui/Button";
@@ -54,13 +54,13 @@ export function Hero() {
         hintRef.current,
       ];
 
-      if (!introReady) {
-        if (!reduced) gsap.set(targets, { autoAlpha: 0 });
+      if (reduced || hasPlayedIntro()) {
+        gsap.set(targets, { clearProps: "all" });
         return;
       }
 
-      if (reduced) {
-        gsap.set(targets, { clearProps: "all" });
+      if (!introReady) {
+        gsap.set(targets, { autoAlpha: 0 });
         return;
       }
 
@@ -193,7 +193,7 @@ export function Hero() {
             >
               <SplitReveal
                 text={profile.name[locale]}
-                animate={introReady && !reduced}
+                animate={introReady && !reduced && !hasPlayedIntro()}
                 once={false}
               />
             </h1>

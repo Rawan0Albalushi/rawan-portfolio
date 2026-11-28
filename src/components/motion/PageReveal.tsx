@@ -12,6 +12,12 @@ declare global {
 
 const SESSION_KEY = "ra-intro-shown";
 
+export function hasPlayedIntro() {
+  return (
+    typeof window !== "undefined" && sessionStorage.getItem(SESSION_KEY) === "1"
+  );
+}
+
 function markIntroComplete() {
   window.__RA_INTRO_DONE = true;
   window.dispatchEvent(new Event("ra:intro-complete"));

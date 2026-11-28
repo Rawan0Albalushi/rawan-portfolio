@@ -4,11 +4,18 @@ import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
+  useLayoutEffect,
   useMemo,
   useSyncExternalStore,
 } from "react";
 import type { Locale } from "@/types";
+import {
+  LOCALE_CHANGE_EVENT,
+  LOCALE_COOKIE,
+  LOCALE_STORAGE_KEY,
+  localeCookie,
+  localeDir,
+} from "./locale";
 import { getTranslation, type TranslationKey } from "./translations";
 
 type LanguageContextValue = {
@@ -20,13 +27,19 @@ type LanguageContextValue = {
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
-const STORAGE_KEY = "rawan-portfolio-locale";
-const LOCALE_CHANGE_EVENT = "rawan-portfolio-locale-change";
+function readClientLocale(): Locale {
+  try {
+    const stored = localStorage.getItem(LOCALE_STORAGE_KEY);
+    if (stored === "ar" || stored === "en") return stored;
+  } catch {
+    // Storage can be blocked; the cookie still carries the choice.
+  }
 
-function readStoredLocale(): Locale {
-  if (typeof window === "undefined") return "en";
-  const stored = localStorage.getItem(STORAGE_KEY);
-  return stored === "ar" ? "ar" : "en";
+  const match = document.cookie.match(
+    new RegExp(`(?:^|; )${LOCALE_COOKIE}=(en|ar)`),
+  );
+  if (match?.[1] === "ar" || match?.[1] === "en") return match[1];
+  return "en";
 }
 
 function subscribe(callback: () => void) {
@@ -38,21 +51,32 @@ function subscribe(callback: () => void) {
   };
 }
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
+export function LanguageProvider({
+  initialLocale,
+  children,
+}: {
+  initialLocale: Locale;
+  children: React.ReactNode;
+}) {
   const locale = useSyncExternalStore(
     subscribe,
-    readStoredLocale,
-    () => "en" as Locale,
+    readClientLocale,
+    () => initialLocale,
   );
 
   const setLocale = useCallback((next: Locale) => {
-    localStorage.setItem(STORAGE_KEY, next);
+    localStorage.setItem(LOCALE_STORAGE_KEY, next);
+    document.cookie = localeCookie(next);
     window.dispatchEvent(new Event(LOCALE_CHANGE_EVENT));
   }, []);
 
-  useEffect(() => {
-    document.documentElement.lang = locale;
-    document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    root.lang = locale;
+    root.dir = localeDir(locale);
+    if (root.getAttribute("data-locale-pending") === locale) {
+      root.removeAttribute("data-locale-pending");
+    }
   }, [locale]);
 
   const value = useMemo(
@@ -60,7 +84,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       locale,
       setLocale,
       t: getTranslation(locale),
-      dir: locale === "ar" ? ("rtl" as const) : ("ltr" as const),
+      dir: localeDir(locale),
     }),
     [locale, setLocale],
   );
