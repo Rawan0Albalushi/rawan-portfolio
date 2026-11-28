@@ -15,7 +15,7 @@ export function Achievements() {
   return (
     <AnimatedSection
       id="achievements"
-      className="py-28 md:py-36 lg:py-40 bg-soft-white"
+      className="py-20 md:py-36 lg:py-40 bg-soft-white"
       aria-labelledby="achievements-heading"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
@@ -31,7 +31,7 @@ export function Achievements() {
             return (
             <StaggerItem key={item.id} className="h-full">
               <HoverLift>
-                <article className="relative h-full p-8 md:p-9 border border-charcoal/8 hover:border-gold/30 transition-colors duration-500 group">
+                <article className="relative h-full p-6 sm:p-8 md:p-9 border border-charcoal/8 hover:border-gold/30 transition-colors duration-500 group">
                   <div className="absolute top-0 start-0 w-full h-px bg-gradient-to-r from-gold/40 to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-start" />
 
                   <div className="flex items-start gap-5">

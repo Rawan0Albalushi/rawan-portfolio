@@ -163,15 +163,12 @@ export function Hero() {
     <section
       ref={sectionRef}
       id="hero"
-      className="relative min-h-[100svh] flex items-center section-surface overflow-hidden [--section-fill:var(--soft-white)] [--section-to:var(--beige)]"
+      className="relative min-h-[100svh] flex items-start overflow-hidden lg:items-center section-surface [--section-fill:var(--soft-white)] [--section-to:var(--beige)]"
       aria-labelledby="hero-heading"
     >
-      <Parallax
-        className="absolute inset-0 pointer-events-none"
-        speed={48}
-        disabledOnMobile={false}
-      >
-        <div className="absolute top-0 end-0 w-[55%] h-full bg-beige/60" />
+      <Parallax className="absolute inset-0 pointer-events-none" speed={48}>
+        <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-beige/80 to-transparent lg:hidden" />
+        <div className="absolute top-0 end-0 hidden h-full w-[55%] bg-beige/60 lg:block" />
         <div
           ref={lineVRef}
           className="absolute top-24 start-0 w-px h-32 origin-top bg-gold/40"
@@ -184,8 +181,8 @@ export function Hero() {
         />
       </Parallax>
 
-      <Parallax className="relative mx-auto max-w-7xl px-6 lg:px-8 pt-32 md:pt-40 pb-24 w-full" speed={18}>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-12 items-end">
+      <Parallax className="relative mx-auto max-w-7xl px-6 lg:px-8 pt-[calc(6.25rem+env(safe-area-inset-top))] pb-16 md:pt-40 md:pb-24 w-full" speed={18}>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
           <div className="lg:col-span-7">
             <h1
               id="hero-heading"
@@ -225,8 +222,8 @@ export function Hero() {
               {tagline}
             </p>
 
-            <div ref={actionsRef} className="mt-12 flex flex-wrap items-center gap-4">
-              <Button href="#projects" variant="primary" size="lg">
+            <div ref={actionsRef} className="mt-8 flex flex-col gap-3 sm:mt-12 sm:flex-row sm:flex-wrap sm:items-center">
+              <Button href="#projects" variant="primary" size="lg" className="w-full sm:w-auto">
                 {t.hero.viewWork}
               </Button>
               {profile.cvAvailable ? (
@@ -236,12 +233,13 @@ export function Hero() {
                   size="lg"
                   external
                   download
+                  className="w-full sm:w-auto"
                 >
                   <Download className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5" aria-hidden="true" />
                   {t.hero.downloadCv}
                 </Button>
               ) : (
-                <Button href="#contact" variant="outline" size="lg">
+                <Button href="#contact" variant="outline" size="lg" className="w-full sm:w-auto">
                   <Download className="h-4 w-4" aria-hidden="true" />
                   {t.hero.cvPlaceholder}
                 </Button>
@@ -250,16 +248,16 @@ export function Hero() {
           </div>
 
           <div ref={panelRef} className="lg:col-span-5">
-            <div className="relative border border-charcoal/8 bg-soft-white/80 p-8 md:p-11">
+            <div className="relative border border-charcoal/8 bg-soft-white/90 p-6 sm:p-8 md:p-11">
               <div
                 ref={cornerRef}
                 className="absolute top-0 start-0 h-8 w-8 border-t-2 border-s-2 border-burgundy"
                 aria-hidden="true"
               />
-              <p className="text-sm font-medium tracking-[0.18em] uppercase text-charcoal/60 mb-7">
+              <p className="text-sm font-medium tracking-[0.18em] uppercase text-charcoal/60 mb-5 sm:mb-7">
                 {locale === "en" ? "Professional Focus" : "التركيز المهني"}
               </p>
-              <ul ref={itemsRef} className="space-y-4">
+              <ul ref={itemsRef} className="space-y-3.5 sm:space-y-4">
                 {focusAreas.map((area, index) => {
                   const Icon = focusMarks[index];
                   return (
@@ -279,7 +277,7 @@ export function Hero() {
 
       <div
         ref={hintRef}
-        className="pointer-events-none fixed inset-x-0 bottom-8 z-40 flex justify-center md:bottom-10"
+        className="pointer-events-none fixed inset-x-0 bottom-8 z-40 hidden justify-center md:flex md:bottom-10"
       >
         <a
           href="#about"

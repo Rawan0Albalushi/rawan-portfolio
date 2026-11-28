@@ -15,7 +15,7 @@ export function Footer() {
 
   return (
     <footer className="bg-dark-burgundy text-soft-white/80">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8 py-20 md:py-24">
+      <div className="mx-auto max-w-7xl px-6 pt-16 pb-[max(4rem,env(safe-area-inset-bottom))] md:pt-24 md:pb-[max(6rem,env(safe-area-inset-bottom))] lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-10">
           <FadeIn className="md:col-span-5">
             <Link href="/" className="inline-block group">
@@ -54,7 +54,7 @@ export function Footer() {
                 <StaggerItem key={link.id}>
                   <a
                     href={link.href}
-                    className="inline-flex items-center gap-2.5 text-base text-soft-white/80 hover:text-soft-white transition-colors group link-draw"
+                    className="inline-flex min-h-11 items-center gap-2.5 text-base text-soft-white/80 hover:text-soft-white transition-colors group link-draw"
                     {...(link.placeholder
                       ? { "aria-disabled": true, onClick: (e) => e.preventDefault() }
                       : {})}

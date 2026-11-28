@@ -45,7 +45,7 @@ export function Experience() {
   return (
     <AnimatedSection
       id="experience"
-      className="pt-28 pb-44 md:pt-36 md:pb-52 lg:pt-40 lg:pb-56 section-surface section-surface-contrast [--section-fill:var(--soft-white)] [--section-to:var(--dark-burgundy)]"
+      className="pt-20 pb-28 md:pt-36 md:pb-52 lg:pt-40 lg:pb-56 section-surface section-surface-contrast [--section-fill:var(--soft-white)] [--section-to:var(--dark-burgundy)]"
       aria-labelledby="experience-heading"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
@@ -71,7 +71,7 @@ export function Experience() {
                     <Mark icon={RoleIcon} size="sm" />
                   </span>
 
-                  <div className="flex flex-wrap items-start justify-between gap-4 mb-5">
+                  <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
                     <div>
                       <div className="flex items-center gap-2 flex-wrap">
                         <h3
@@ -86,10 +86,10 @@ export function Experience() {
                         {item.company[locale]}
                       </p>
                     </div>
-                    <div className="text-end">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 sm:block sm:text-end">
                       <p className="text-base text-charcoal/70">{item.period[locale]}</p>
                       {item.location && (
-                        <p className="mt-0.5 inline-flex items-center gap-1.5 text-sm text-charcoal/55">
+                        <p className="inline-flex items-center gap-1.5 text-sm text-charcoal/55 sm:mt-0.5">
                           <MapPin className="h-3.5 w-3.5 text-burgundy/70" aria-hidden="true" />
                           {item.location[locale]}
                         </p>

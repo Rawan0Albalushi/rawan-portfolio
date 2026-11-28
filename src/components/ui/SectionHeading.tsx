@@ -86,7 +86,7 @@ export function SectionHeading({
   return (
     <div
       className={cn(
-        "mb-14 md:mb-20",
+        "mb-10 md:mb-20",
         align === "center" && "text-center mx-auto max-w-2xl",
         className,
       )}

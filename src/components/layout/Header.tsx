@@ -92,11 +92,18 @@ export function Header() {
   return (
     <>
       <header className="fixed top-0 inset-x-0 z-50">
+        <div
+          aria-hidden="true"
+          className={cn(
+            "pointer-events-none absolute inset-0 border-b border-charcoal/8 bg-soft-white/95 backdrop-blur-xl transition-opacity duration-300 sm:hidden",
+            elevated ? "opacity-100" : "opacity-0",
+          )}
+        />
         <motion.div
           initial={reduced ? false : { y: -16, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: reduced ? 0 : 0.55, ease: easeOutExpo }}
-          className="mx-auto max-w-7xl px-3 sm:px-5 lg:px-8 pt-3"
+          className="relative z-10 mx-auto max-w-7xl px-4 sm:px-5 lg:px-8 pt-[max(0.4rem,env(safe-area-inset-top))] sm:pt-3"
         >
           <div className="relative">
             <motion.div
@@ -107,23 +114,23 @@ export function Header() {
                 scale: elevated ? 1 : 0.985,
               }}
               transition={{ duration: reduced ? 0 : 0.5, ease: easeOutExpo }}
-              className="absolute inset-0 rounded-2xl bg-soft-white/96 border border-charcoal/8 shadow-[0_12px_40px_-18px_rgba(66,17,31,0.28)] origin-top"
+              className="absolute inset-0 hidden origin-top rounded-2xl border border-charcoal/8 bg-soft-white/96 shadow-[0_12px_40px_-18px_rgba(66,17,31,0.28)] sm:block"
             />
             <motion.div
               aria-hidden="true"
               initial={false}
               animate={{ opacity: elevated ? 1 : 0 }}
               transition={{ duration: reduced ? 0 : 0.5, ease: easeOutExpo }}
-              className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-gold/45 to-transparent"
+              className="pointer-events-none absolute inset-x-8 top-0 hidden h-px bg-gradient-to-r from-transparent via-gold/45 to-transparent sm:block"
             />
 
-            <div className="relative flex items-center gap-3 lg:gap-5 px-3 sm:px-4 py-2.5">
+            <div className="relative flex items-center gap-2 sm:gap-3 lg:gap-5 px-0.5 sm:px-4 py-2 sm:py-2.5">
               <Link
                 href="/"
                 className="group flex items-center gap-2.5 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-burgundy rounded-full"
                 aria-label={profile.name[locale]}
               >
-                <span className="relative flex h-10 w-10 shrink-0 items-center justify-center">
+                <span className="relative flex h-11 w-11 shrink-0 items-center justify-center">
                   <span className="absolute inset-0 rounded-full bg-burgundy transition-transform duration-300 group-hover:scale-[1.04]" />
                   <span
                     className="absolute inset-[1.5px] rounded-full border border-gold/35"
@@ -179,10 +186,7 @@ export function Header() {
               </nav>
 
               <div className="flex items-center justify-end gap-2 shrink-0 ms-auto">
-                <LanguageToggle
-                  className="hidden sm:inline-flex"
-                  layoutId="language-pill-header"
-                />
+                <LanguageToggle layoutId="language-pill-header" />
 
                 {profile.cvAvailable && (
                   <a
@@ -207,7 +211,7 @@ export function Header() {
                 <button
                   ref={menuButtonRef}
                   type="button"
-                  className="xl:hidden inline-flex h-10 w-10 items-center justify-center text-charcoal hover:text-burgundy transition-colors rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-burgundy"
+                  className="xl:hidden inline-flex h-11 w-11 items-center justify-center text-charcoal hover:text-burgundy transition-colors rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-burgundy"
                   onClick={() => setMobileOpen((open) => !open)}
                   aria-expanded={mobileOpen}
                   aria-controls={menuId}
@@ -239,7 +243,7 @@ export function Header() {
             className="fixed inset-0 z-40 xl:hidden bg-soft-white/92 backdrop-blur-xl"
             data-lenis-prevent
           >
-            <div className="flex h-full flex-col px-6 pt-28 pb-8 overflow-y-auto">
+            <div className="flex h-full flex-col px-6 pt-[calc(5.5rem+env(safe-area-inset-top))] pb-[max(2rem,env(safe-area-inset-bottom))] overflow-y-auto">
               <nav
                 className="flex-1 flex flex-col justify-center gap-1"
                 aria-label="Mobile navigation"
@@ -269,7 +273,7 @@ export function Header() {
                         ease: easeOutExpo,
                       }}
                       className={cn(
-                        "group flex items-center gap-4 py-3.5 border-b border-charcoal/8",
+                        "group flex min-h-14 items-center gap-4 border-b border-charcoal/8 py-3 active:text-burgundy",
                         isActive ? "text-burgundy" : "text-charcoal",
                       )}
                     >
@@ -289,7 +293,7 @@ export function Header() {
                 })}
               </nav>
 
-              <div className="flex items-center justify-between gap-4 pt-6">
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-6">
                 <LanguageToggle layoutId="language-pill-mobile" />
                 {profile.cvAvailable && (
                   <a

@@ -40,7 +40,13 @@
 html {
   scroll-behavior: smooth;
   font-size: 16.5px;
-  scroll-padding-top: 6rem;
+  scroll-padding-top: calc(4.75rem + env(safe-area-inset-top));
+}
+
+@media (min-width: 768px) {
+  html {
+    scroll-padding-top: 6rem;
+  }
 }
 
 html.lenis,

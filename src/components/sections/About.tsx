@@ -19,7 +19,7 @@ export function About() {
   return (
     <AnimatedSection
       id="about"
-      className="py-28 md:py-36 lg:py-40 bg-beige"
+      className="py-20 md:py-36 lg:py-40 bg-beige"
       aria-labelledby="about-heading"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
@@ -48,13 +48,23 @@ export function About() {
             </FadeIn>
 
             <FadeIn delay={0.16}>
-              <div className="grid grid-cols-3 gap-5 md:gap-8 pt-10 border-t border-charcoal/10">
+              <div className="grid grid-cols-2 gap-x-6 gap-y-8 border-t border-charcoal/10 pt-8 md:grid-cols-3 md:gap-8 md:pt-10">
                 {stats.map((stat, index) => {
                   const Icon = aboutMarks[index];
+                  const phrase = index === 2;
                   return (
-                    <div key={stat.label}>
+                    <div
+                      key={stat.label}
+                      className={phrase ? "col-span-2 md:col-span-1" : undefined}
+                    >
                       {Icon && <Mark icon={Icon} size="sm" tone="beige" />}
-                      <p className="mt-4 font-display text-3xl md:text-4xl text-burgundy leading-none">
+                      <p
+                        className={
+                          phrase
+                            ? "mt-4 font-display text-[1.65rem] leading-snug text-burgundy md:text-4xl md:leading-none"
+                            : "mt-4 font-display text-4xl leading-none text-burgundy md:text-4xl"
+                        }
+                      >
                         <CountUp value={stat.value} />
                       </p>
                       <p className="mt-2.5 text-sm text-charcoal/65 leading-snug">

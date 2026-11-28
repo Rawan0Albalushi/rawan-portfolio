@@ -44,12 +44,12 @@ export function ProjectDetail({
   ].filter(Boolean) as { label: string; value: string }[];
 
   return (
-    <article className="pt-32 pb-28 md:pt-40 md:pb-36">
+    <article className="pt-[calc(6.5rem+env(safe-area-inset-top))] pb-20 md:pt-40 md:pb-36">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <FadeIn>
           <Link
             href={backHref}
-            className="inline-flex items-center gap-2 text-base text-charcoal/70 hover:text-burgundy transition-colors mb-12 group"
+            className="inline-flex min-h-11 items-center gap-2 text-base text-charcoal/70 hover:text-burgundy transition-colors mb-8 md:mb-12 group"
           >
             <BackIcon className="h-4 w-4 group-hover:-translate-x-1 rtl:group-hover:translate-x-1 rtl:group-hover:-translate-x-0 transition-transform" />
             {backLabel}
@@ -87,12 +87,12 @@ export function ProjectDetail({
 
           {project.liveUrl && (
             <FadeIn delay={0.08} className="lg:col-span-4 lg:justify-self-end">
-              <Magnetic>
+              <Magnetic className="w-full sm:w-auto">
                 <a
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-sm bg-burgundy px-6 py-3.5 text-base font-medium text-soft-white hover:bg-dark-burgundy transition-colors"
+                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-sm bg-burgundy px-6 py-3.5 text-base font-medium text-soft-white hover:bg-dark-burgundy transition-colors active:scale-[0.985] sm:w-auto"
                 >
                   {t.project.visitLive}
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -254,7 +254,7 @@ export function ProjectDetail({
 
             {project.liveUrl && (
               <FadeIn delay={0.22}>
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 rounded-2xl border border-charcoal/8 bg-beige/50 p-7 md:p-9">
+                <div className="flex flex-col gap-5 rounded-2xl border border-charcoal/8 bg-beige/50 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7 md:p-9">
                   <div>
                     <p className="text-sm tracking-[0.16em] uppercase text-charcoal/50 mb-2">
                       {t.project.liveSite}
@@ -263,12 +263,12 @@ export function ProjectDetail({
                       {project.title[locale]}
                     </p>
                   </div>
-                  <Magnetic>
+                  <Magnetic className="w-full sm:w-auto">
                     <a
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 rounded-sm bg-burgundy px-6 py-3.5 text-base font-medium text-soft-white hover:bg-dark-burgundy transition-colors"
+                      className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-sm bg-burgundy px-6 py-3.5 text-base font-medium text-soft-white hover:bg-dark-burgundy transition-colors active:scale-[0.985] sm:w-auto"
                     >
                       {t.project.visitLive}
                       <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

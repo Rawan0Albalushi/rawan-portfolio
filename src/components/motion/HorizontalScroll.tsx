@@ -75,7 +75,7 @@ export function HorizontalScroll({
         <div
           ref={trackRef}
           className={cn(
-            "horizontal-track flex flex-col gap-7 md:grid md:grid-cols-2 md:gap-8 px-6 lg:px-8",
+            "horizontal-track flex flex-col gap-5 md:grid md:grid-cols-2 md:gap-8 px-6 lg:px-8",
             trackClassName,
           )}
         >

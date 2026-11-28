@@ -36,7 +36,7 @@ export function Contact() {
   return (
     <AnimatedSection
       id="contact"
-      className="py-28 md:py-36 lg:py-40 bg-beige"
+      className="py-20 md:py-36 lg:py-40 bg-beige"
       aria-labelledby="contact-heading"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
@@ -53,7 +53,7 @@ export function Contact() {
             <FadeIn className="mt-2 space-y-6">
               <a
                 href={`mailto:${profile.email}`}
-                className="group flex items-center gap-4"
+                className="group flex min-h-12 items-center gap-4"
               >
                 <Mark icon={contactMarks.email} tone="beige" />
                 <span className="min-w-0">
@@ -68,7 +68,7 @@ export function Contact() {
 
               <a
                 href={profile.phoneHref}
-                className="group flex items-center gap-4"
+                className="group flex min-h-12 items-center gap-4"
               >
                 <Mark icon={contactMarks.phone} tone="beige" />
                 <span>
@@ -100,7 +100,7 @@ export function Contact() {
 
           <FadeIn delay={0.1} className="lg:col-span-7">
             <form
-              className="bg-soft-white border border-charcoal/8 p-8 md:p-12 transition-shadow duration-500 hover:shadow-[0_24px_60px_-32px_rgba(66,17,31,0.28)]"
+              className="bg-soft-white border border-charcoal/8 p-5 sm:p-8 md:p-12 transition-shadow duration-500 hover:shadow-[0_24px_60px_-32px_rgba(66,17,31,0.28)]"
               onSubmit={handleSubmit}
               aria-labelledby="contact-heading"
             >

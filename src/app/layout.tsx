@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Outfit, IBM_Plex_Sans_Arabic } from "next/font/google";
 import { Providers } from "@/components/providers/Providers";
 import "./globals.css";
@@ -24,6 +24,13 @@ const ibmPlexArabic = IBM_Plex_Sans_Arabic({
   weight: ["400", "500", "600", "700"],
   display: "swap",
 });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#fffdf9",
+};
 
 export const metadata: Metadata = {
   title: {

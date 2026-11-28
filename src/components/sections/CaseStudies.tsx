@@ -15,7 +15,7 @@ export function CaseStudies() {
   return (
     <AnimatedSection
       id="case-studies"
-      className="py-28 md:py-36 lg:py-40 bg-beige"
+      className="py-20 md:py-36 lg:py-40 bg-beige"
       aria-labelledby="case-studies-heading"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-8">

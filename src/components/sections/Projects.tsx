@@ -28,7 +28,7 @@ export function Projects() {
   return (
     <AnimatedSection
       id="projects"
-      className="py-28 md:py-36 lg:py-40 bg-soft-white"
+      className="py-20 md:py-36 lg:py-40 bg-soft-white"
       aria-labelledby="projects-heading"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
@@ -40,7 +40,7 @@ export function Projects() {
           headingId="projects-heading"
         />
 
-        <div className="space-y-24 md:space-y-32">
+        <div className="space-y-16 md:space-y-32">
           {showcase.map((project, index) => (
             <FeaturedProject
               key={project.slug}
@@ -155,7 +155,7 @@ function FeaturedProject({
                 className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10 opacity-80 transition-opacity duration-500 group-hover/media:opacity-100"
                 aria-hidden="true"
               />
-              <span className="pointer-events-none absolute bottom-5 start-5 inline-flex items-center gap-2 rounded-sm bg-soft-white/95 px-3.5 py-2 text-sm font-medium text-charcoal opacity-0 translate-y-1 transition-all duration-500 group-hover/media:opacity-100 group-hover/media:translate-y-0">
+              <span className="pointer-events-none absolute bottom-4 start-4 inline-flex items-center gap-2 rounded-sm bg-soft-white/95 px-3.5 py-2 text-sm font-medium text-charcoal shadow-[0_10px_28px_-16px_rgba(31,31,31,0.55)] sm:bottom-5 sm:start-5 sm:opacity-0 sm:translate-y-1 sm:shadow-none sm:transition-all sm:duration-500 sm:group-hover/media:opacity-100 sm:group-hover/media:translate-y-0">
                 {t.projects.preview}
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </span>
@@ -164,7 +164,7 @@ function FeaturedProject({
         </Link>
 
         <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
-          <dl className="grid grid-cols-2 gap-6 lg:col-span-4 lg:grid-cols-1 lg:gap-7">
+          <dl className="grid grid-cols-2 gap-x-4 gap-y-5 lg:col-span-4 lg:grid-cols-1 lg:gap-7">
             {facts.map((fact) => (
               <div key={fact.label} className="border-s-2 border-gold/40 ps-4">
                 <dt className="text-xs tracking-[0.16em] uppercase text-charcoal/50">
@@ -194,11 +194,11 @@ function FeaturedProject({
               ))}
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Magnetic>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <Magnetic className="w-full sm:w-auto">
                 <Link
                   href={href}
-                  className="inline-flex items-center gap-2 rounded-sm bg-burgundy px-5 py-3 text-base font-medium text-soft-white hover:bg-dark-burgundy transition-colors active:scale-[0.985]"
+                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-sm bg-burgundy px-5 py-3 text-base font-medium text-soft-white hover:bg-dark-burgundy transition-colors active:scale-[0.985] sm:w-auto"
                 >
                   {t.projects.viewProject}
                   <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
@@ -209,7 +209,7 @@ function FeaturedProject({
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-sm border border-charcoal/15 px-5 py-3 text-base text-charcoal hover:border-burgundy hover:text-burgundy transition-colors"
+                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-sm border border-charcoal/15 px-5 py-3 text-base text-charcoal hover:border-burgundy hover:text-burgundy transition-colors active:scale-[0.985] sm:w-auto"
                 >
                   {t.projects.visitLive}
                   {hostname && (
@@ -278,7 +278,7 @@ export function ProjectCard({
             </MaskReveal>
           )}
 
-          <div className="flex flex-1 flex-col p-8 md:p-9">
+          <div className="flex flex-1 flex-col p-6 sm:p-8 md:p-9">
             <div className="flex items-start justify-between gap-4 mb-6">
               <div>
                 <div className="mb-2 flex flex-wrap items-center gap-2">

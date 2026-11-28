@@ -18,7 +18,7 @@ export function Expertise() {
       aria-labelledby="expertise-heading"
     >
       <HorizontalScroll
-        className="py-28 md:py-36 lg:flex lg:min-h-svh lg:flex-col lg:justify-center lg:py-32"
+        className="py-20 md:py-36 lg:flex lg:min-h-svh lg:flex-col lg:justify-center lg:py-32"
         header={
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
             <SectionHeading
@@ -39,7 +39,7 @@ export function Expertise() {
               className="horizontal-item h-full"
             >
               <HoverLift>
-                <article className="group relative h-full p-8 md:p-10 border border-soft-white/10 hover:border-gold/30 transition-colors duration-500 lg:min-h-[28rem]">
+                <article className="group relative h-full p-6 sm:p-8 md:p-10 border border-soft-white/10 hover:border-gold/30 transition-colors duration-500 lg:min-h-[28rem]">
                   <div
                     className="absolute inset-x-0 top-0 h-px origin-start scale-x-0 bg-gradient-to-r from-gold/70 to-transparent transition-transform duration-500 group-hover:scale-x-100"
                     aria-hidden="true"
