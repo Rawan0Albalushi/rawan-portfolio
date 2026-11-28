@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { FadeIn } from "@/components/ui/AnimatedSection";
+import { Glyph, LabelIcon, Mark } from "@/components/ui/Mark";
 import { PlaceholderBadge } from "@/components/ui/LanguageToggle";
 import { MaskReveal } from "@/components/motion/MaskReveal";
 import { Magnetic } from "@/components/motion/Magnetic";
@@ -13,6 +14,7 @@ import {
   ProjectMediaFrame,
 } from "@/components/project/ProjectMedia";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
+import { detailMarks } from "@/lib/marks";
 import { cn } from "@/lib/utils/cn";
 import type { Project } from "@/types";
 
@@ -190,11 +192,11 @@ export function ProjectDetail({
                     {project.scope.map((item, i) => (
                       <li
                         key={item.title.en}
-                        className="rounded-xl border border-charcoal/8 bg-beige/40 p-6 transition-transform duration-300 hover:-translate-y-1"
+                        className="group rounded-xl border border-charcoal/8 bg-beige/40 p-6 transition-transform duration-300 hover:-translate-y-1"
                       >
-                        <span className="font-display text-gold text-lg">
+                        <Mark size="sm" tone="beige">
                           {String(i + 1).padStart(2, "0")}
-                        </span>
+                        </Mark>
                         <h3 className="mt-2 font-medium text-charcoal">
                           {item.title[locale]}
                         </h3>
@@ -221,8 +223,9 @@ export function ProjectDetail({
                   {project.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="px-3 py-1.5 text-sm tracking-wide uppercase border border-charcoal/10 text-charcoal/70 bg-beige/50"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm tracking-wide uppercase border border-charcoal/10 text-charcoal/70 bg-beige/50"
                     >
+                      <LabelIcon label={tech} className="text-burgundy/80" />
                       {tech}
                     </span>
                   ))}
@@ -233,16 +236,19 @@ export function ProjectDetail({
             <DetailList
               id="challenges"
               title={t.project.challenges}
+              icon={detailMarks.challenges}
               items={project.challenges.map((c) => c[locale])}
             />
             <DetailList
               id="contributions"
               title={t.project.contributions}
+              icon={detailMarks.contributions}
               items={project.contributions.map((c) => c[locale])}
             />
             <DetailList
               id="outcomes"
               title={t.project.outcomes}
+              icon={detailMarks.outcomes}
               items={project.outcomes.map((o) => o[locale])}
             />
 
@@ -281,10 +287,12 @@ export function ProjectDetail({
 function DetailList({
   id,
   title,
+  icon: Icon,
   items,
 }: {
   id: string;
   title: string;
+  icon: typeof detailMarks.challenges;
   items: string[];
 }) {
   if (items.length === 0) return null;
@@ -305,7 +313,7 @@ function DetailList({
               key={item}
               className="flex items-start gap-3 text-base text-charcoal/80 leading-relaxed"
             >
-              <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-burgundy/60 shrink-0" />
+              <Glyph icon={Icon} className="mt-1 text-burgundy" />
               {item}
             </li>
           ))}

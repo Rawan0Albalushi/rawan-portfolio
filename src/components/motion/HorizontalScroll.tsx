@@ -43,9 +43,9 @@ export function HorizontalScroll({
           scrollTrigger: {
             trigger: pin,
             start: "top top",
-            end: () => `+=${Math.max(getDistance() * 1.05, window.innerHeight * 0.7)}`,
+            end: () => `+=${Math.max(getDistance(), window.innerHeight * 0.55)}`,
             pin: true,
-            scrub: 0.65,
+            scrub: true,
             anticipatePin: 1,
             invalidateOnRefresh: true,
             onUpdate: (self) => {

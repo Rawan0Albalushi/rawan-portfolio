@@ -7,9 +7,11 @@ import { useIntroReady } from "@/components/motion/PageReveal";
 import { Parallax } from "@/components/motion/Parallax";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { Button } from "@/components/ui/Button";
+import { Mark } from "@/components/ui/Mark";
 import { DURATION, EASE, gsap, originInlineStart, useGSAP } from "@/lib/gsap";
 import { useLanguage, useLocalized } from "@/lib/i18n/LanguageProvider";
 import { profile, focusAreas } from "@/lib/data/profile";
+import { focusMarks } from "@/lib/marks";
 import { usePrefersReducedMotion } from "@/lib/hooks/usePrefersReducedMotion";
 import { cn } from "@/lib/utils/cn";
 
@@ -257,15 +259,18 @@ export function Hero() {
               <p className="text-sm font-medium tracking-[0.18em] uppercase text-charcoal/60 mb-7">
                 {locale === "en" ? "Professional Focus" : "التركيز المهني"}
               </p>
-              <ul ref={itemsRef} className="space-y-5">
-                {focusAreas.map((area) => (
-                  <li key={area.en} className="flex items-start gap-3 group">
-                    <span className="mt-3 h-px w-4 bg-gold/50 group-hover:w-6 transition-all duration-300 shrink-0" />
-                    <span className="text-base md:text-lg text-charcoal/85 leading-relaxed">
-                      {area[locale]}
-                    </span>
-                  </li>
-                ))}
+              <ul ref={itemsRef} className="space-y-4">
+                {focusAreas.map((area, index) => {
+                  const Icon = focusMarks[index];
+                  return (
+                    <li key={area.en} className="flex items-center gap-3.5 group">
+                      {Icon && <Mark icon={Icon} size="sm" />}
+                      <span className="text-base md:text-lg text-charcoal/85 leading-snug">
+                        {area[locale]}
+                      </span>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           </div>

@@ -60,7 +60,7 @@ export function MaskReveal({
 
   return (
     <div ref={wrapRef} className={cn("mask-reveal", className)}>
-      <div ref={mediaRef} className="h-full w-full will-change-transform">
+      <div ref={mediaRef} className="h-full w-full">
         {children}
       </div>
     </div>

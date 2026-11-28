@@ -1,12 +1,14 @@
 "use client";
 
 import type { FormEvent } from "react";
-import { Mail, MapPin, Phone, Send } from "lucide-react";
+import { Send } from "lucide-react";
 import { AnimatedSection, FadeIn } from "@/components/ui/AnimatedSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
+import { Mark } from "@/components/ui/Mark";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { profile } from "@/lib/data/profile";
+import { contactMarks } from "@/lib/marks";
 import { getCaseStudies } from "@/lib/data/projects";
 
 export function Contact() {
@@ -48,42 +50,50 @@ export function Contact() {
               headingId="contact-heading"
             />
 
-            <FadeIn className="space-y-8 mt-2">
-              <div>
-                <p className="text-sm tracking-[0.16em] uppercase text-charcoal/55 mb-2.5">
-                  {t.contact.emailLabel}
-                </p>
-                <a
-                  href={`mailto:${profile.email}`}
-                  className="link-draw inline-flex items-center gap-2.5 text-burgundy hover:text-dark-burgundy transition-colors duration-300 font-medium"
-                >
-                  <Mail className="h-5 w-5" aria-hidden="true" />
-                  {profile.email}
-                </a>
-              </div>
+            <FadeIn className="mt-2 space-y-6">
+              <a
+                href={`mailto:${profile.email}`}
+                className="group flex items-center gap-4"
+              >
+                <Mark icon={contactMarks.email} tone="beige" />
+                <span className="min-w-0">
+                  <span className="block text-sm tracking-[0.16em] uppercase text-charcoal/55">
+                    {t.contact.emailLabel}
+                  </span>
+                  <span className="link-draw mt-1 inline-block break-all font-medium text-burgundy transition-colors duration-300 group-hover:text-dark-burgundy">
+                    {profile.email}
+                  </span>
+                </span>
+              </a>
 
-              <div>
-                <p className="text-sm tracking-[0.16em] uppercase text-charcoal/55 mb-2.5">
-                  {t.contact.phoneLabel}
-                </p>
-                <a
-                  href={profile.phoneHref}
-                  className="link-draw inline-flex items-center gap-2.5 text-burgundy hover:text-dark-burgundy transition-colors duration-300 font-medium"
-                  dir="ltr"
-                >
-                  <Phone className="h-5 w-5" aria-hidden="true" />
-                  {profile.phone}
-                </a>
-              </div>
+              <a
+                href={profile.phoneHref}
+                className="group flex items-center gap-4"
+              >
+                <Mark icon={contactMarks.phone} tone="beige" />
+                <span>
+                  <span className="block text-sm tracking-[0.16em] uppercase text-charcoal/55">
+                    {t.contact.phoneLabel}
+                  </span>
+                  <span
+                    className="link-draw mt-1 inline-block font-medium text-burgundy transition-colors duration-300 group-hover:text-dark-burgundy"
+                    dir="ltr"
+                  >
+                    {profile.phone}
+                  </span>
+                </span>
+              </a>
 
-              <div>
-                <p className="text-sm tracking-[0.16em] uppercase text-charcoal/55 mb-2.5">
-                  {t.contact.locationLabel}
-                </p>
-                <p className="inline-flex items-center gap-2.5 text-charcoal/80">
-                  <MapPin className="h-5 w-5 text-burgundy" aria-hidden="true" />
-                  {profile.location[locale]}
-                </p>
+              <div className="flex items-center gap-4">
+                <Mark icon={contactMarks.location} tone="beige" />
+                <span>
+                  <span className="block text-sm tracking-[0.16em] uppercase text-charcoal/55">
+                    {t.contact.locationLabel}
+                  </span>
+                  <span className="mt-1 inline-block text-charcoal/80">
+                    {profile.location[locale]}
+                  </span>
+                </span>
               </div>
             </FadeIn>
           </div>

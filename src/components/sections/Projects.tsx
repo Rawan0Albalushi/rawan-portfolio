@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { LabelIcon } from "@/components/ui/Mark";
 import { MaskReveal } from "@/components/motion/MaskReveal";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { AnimatedSection, FadeIn, HoverLift, Stagger, StaggerItem } from "@/components/ui/AnimatedSection";
@@ -185,8 +186,9 @@ function FeaturedProject({
               {project.technologies.slice(0, 5).map((tech) => (
                 <span
                   key={tech}
-                  className="px-3 py-1.5 text-xs tracking-wide uppercase border border-charcoal/10 text-charcoal/65 bg-beige/50"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs tracking-wide uppercase border border-charcoal/10 text-charcoal/65 bg-beige/50"
                 >
+                  <LabelIcon label={tech} className="text-burgundy/80" />
                   {tech}
                 </span>
               ))}
@@ -316,8 +318,9 @@ export function ProjectCard({
               {project.technologies.slice(0, 4).map((tech) => (
                 <span
                   key={tech}
-                  className="px-3 py-1.5 text-xs tracking-wide uppercase border border-charcoal/10 text-charcoal/60"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs tracking-wide uppercase border border-charcoal/10 text-charcoal/60"
                 >
+                  <LabelIcon label={tech} className="text-burgundy/75" />
                   {tech}
                 </span>
               ))}

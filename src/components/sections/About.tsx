@@ -3,7 +3,9 @@
 import { AnimatedSection, FadeIn } from "@/components/ui/AnimatedSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CountUp } from "@/components/ui/CountUp";
+import { Mark } from "@/components/ui/Mark";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
+import { aboutMarks } from "@/lib/marks";
 
 export function About() {
   const { t } = useLanguage();
@@ -47,16 +49,20 @@ export function About() {
 
             <FadeIn delay={0.16}>
               <div className="grid grid-cols-3 gap-5 md:gap-8 pt-10 border-t border-charcoal/10">
-                {stats.map((stat) => (
-                  <div key={stat.label}>
-                    <p className="font-display text-3xl md:text-4xl text-burgundy leading-none">
-                      <CountUp value={stat.value} />
-                    </p>
-                    <p className="mt-2.5 text-sm text-charcoal/65 leading-snug">
-                      {stat.label}
-                    </p>
-                  </div>
-                ))}
+                {stats.map((stat, index) => {
+                  const Icon = aboutMarks[index];
+                  return (
+                    <div key={stat.label}>
+                      {Icon && <Mark icon={Icon} size="sm" tone="beige" />}
+                      <p className="mt-4 font-display text-3xl md:text-4xl text-burgundy leading-none">
+                        <CountUp value={stat.value} />
+                      </p>
+                      <p className="mt-2.5 text-sm text-charcoal/65 leading-snug">
+                        {stat.label}
+                      </p>
+                    </div>
+                  );
+                })}
               </div>
             </FadeIn>
           </div>

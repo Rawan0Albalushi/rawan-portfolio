@@ -3,7 +3,6 @@
 import { useRef } from "react";
 import { gsap, isDesktopViewport, useGSAP } from "@/lib/gsap";
 import { usePrefersReducedMotion } from "@/lib/hooks/usePrefersReducedMotion";
-import { cn } from "@/lib/utils/cn";
 
 export function Parallax({
   children,
@@ -38,7 +37,7 @@ export function Parallax({
             trigger: el,
             start: "top bottom",
             end: "bottom top",
-            scrub: 0.7,
+            scrub: true,
           },
         },
       );
@@ -47,7 +46,7 @@ export function Parallax({
   );
 
   return (
-    <div ref={ref} className={cn("will-change-transform", className)}>
+    <div ref={ref} className={className}>
       {children}
     </div>
   );

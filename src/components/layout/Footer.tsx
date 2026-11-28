@@ -3,9 +3,11 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { FadeIn, Stagger, StaggerItem } from "@/components/ui/AnimatedSection";
+import { Glyph } from "@/components/ui/Mark";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { profile } from "@/lib/data/profile";
 import { socialLinks } from "@/lib/data/social";
+import { socialMarks } from "@/lib/marks";
 
 export function Footer() {
   const { t, locale } = useLanguage();
@@ -46,15 +48,18 @@ export function Footer() {
               {t.contact.socialLabel}
             </h3>
             <Stagger className="space-y-3.5" delay={0.1}>
-              {socialLinks.map((link) => (
+              {socialLinks.map((link) => {
+                const Icon = socialMarks[link.id];
+                return (
                 <StaggerItem key={link.id}>
                   <a
                     href={link.href}
-                    className="inline-flex items-center gap-2 text-base text-soft-white/80 hover:text-soft-white transition-colors group link-draw"
+                    className="inline-flex items-center gap-2.5 text-base text-soft-white/80 hover:text-soft-white transition-colors group link-draw"
                     {...(link.placeholder
                       ? { "aria-disabled": true, onClick: (e) => e.preventDefault() }
                       : {})}
                   >
+                    {Icon && <Glyph icon={Icon} className="text-gold" />}
                     {link.label[locale]}
                     {link.placeholder && (
                       <span className="text-[10px] text-gold/70 uppercase tracking-wider">
@@ -67,7 +72,8 @@ export function Footer() {
                     />
                   </a>
                 </StaggerItem>
-              ))}
+                );
+              })}
             </Stagger>
           </FadeIn>
 

@@ -1,13 +1,12 @@
 "use client";
 
-import { Shield, Code2, Layers, Wrench } from "lucide-react";
 import { HorizontalScroll } from "@/components/motion/HorizontalScroll";
 import { AnimatedSection, HoverLift } from "@/components/ui/AnimatedSection";
+import { Glyph, Mark } from "@/components/ui/Mark";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { skillCategories } from "@/lib/data/skills";
-
-const icons = [Shield, Code2, Layers, Wrench];
+import { categoryMarks, iconFor } from "@/lib/marks";
 
 export function Expertise() {
   const { t, locale } = useLanguage();
@@ -33,7 +32,7 @@ export function Expertise() {
         }
       >
         {skillCategories.map((category, index) => {
-          const Icon = icons[index % icons.length];
+          const Icon = categoryMarks[category.id];
           return (
             <div
               key={category.id}
@@ -46,9 +45,7 @@ export function Expertise() {
                     aria-hidden="true"
                   />
                   <div className="flex items-start gap-4 mb-8">
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-sm bg-soft-white/5 text-gold transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
+                    {Icon && <Mark icon={Icon} tone="dark" />}
                     <h3
                       id={index === 0 ? "expertise-heading" : undefined}
                       className="font-display text-2xl text-soft-white pt-2 leading-snug"
@@ -57,15 +54,25 @@ export function Expertise() {
                     </h3>
                   </div>
                   <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-3.5">
-                    {category.items.map((item) => (
+                    {category.items.map((item) => {
+                      const ItemIcon = iconFor(item.en);
+                      return (
                       <li
                         key={item.en}
-                        className="flex items-start gap-2.5 text-base text-soft-white/80 leading-snug"
+                        className="group/item flex items-start gap-2.5 text-base text-soft-white/80 leading-snug"
                       >
-                        <span className="mt-2.5 h-px w-3 bg-gold/40 shrink-0" />
+                        {ItemIcon ? (
+                          <Glyph
+                            icon={ItemIcon}
+                            className="mt-0.5 text-gold transition-transform duration-300 group-hover/item:scale-110"
+                          />
+                        ) : (
+                          <span className="mt-2.5 h-px w-3 bg-gold/40 shrink-0" />
+                        )}
                         {item[locale]}
                       </li>
-                    ))}
+                      );
+                    })}
                   </ul>
                 </article>
               </HoverLift>

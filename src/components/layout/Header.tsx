@@ -107,7 +107,7 @@ export function Header() {
                 scale: elevated ? 1 : 0.985,
               }}
               transition={{ duration: reduced ? 0 : 0.5, ease: easeOutExpo }}
-              className="absolute inset-0 rounded-2xl bg-soft-white/88 backdrop-blur-xl border border-charcoal/8 shadow-[0_12px_40px_-18px_rgba(66,17,31,0.28)] origin-top"
+              className="absolute inset-0 rounded-2xl bg-soft-white/96 border border-charcoal/8 shadow-[0_12px_40px_-18px_rgba(66,17,31,0.28)] origin-top"
             />
             <motion.div
               aria-hidden="true"
@@ -258,7 +258,7 @@ export function Header() {
                         event.preventDefault();
                         requestAnimationFrame(() => {
                           lenis?.start();
-                          lenis?.scrollTo(hash, { offset: -96, duration: 1.15 });
+                          lenis?.scrollTo(hash, { offset: -96, duration: 0.8 });
                         });
                       }}
                       initial={reduced ? false : { opacity: 0, y: 12 }}

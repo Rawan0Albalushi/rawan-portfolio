@@ -44,10 +44,10 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
       ref={lenisRef}
       options={{
         autoRaf: false,
-        lerp: 0.085,
-        wheelMultiplier: 0.92,
-        touchMultiplier: 1.05,
-        anchors: { offset: -96, duration: 1.2 },
+        lerp: 0.15,
+        wheelMultiplier: 1.08,
+        touchMultiplier: 1.2,
+        anchors: { offset: -96, duration: 0.8 },
         stopInertiaOnNavigate: true,
         syncTouch: false,
       }}

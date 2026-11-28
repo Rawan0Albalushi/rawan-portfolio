@@ -1,12 +1,15 @@
 "use client";
 
 import { useRef } from "react";
+import { MapPin } from "lucide-react";
 import { AnimatedSection, FadeIn } from "@/components/ui/AnimatedSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Glyph, LabelIcon, Mark } from "@/components/ui/Mark";
 import { PlaceholderBadge } from "@/components/ui/LanguageToggle";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { experience } from "@/lib/data/experience";
+import { CircleCheck, experienceMarks } from "@/lib/marks";
 import { usePrefersReducedMotion } from "@/lib/hooks/usePrefersReducedMotion";
 
 export function Experience() {
@@ -31,7 +34,7 @@ export function Experience() {
                         trigger: list,
                         start: "top 70%",
                         end: "bottom 75%",
-                        scrub: 0.6,
+                        scrub: true,
                       },
                     },
                   );
@@ -54,19 +57,19 @@ export function Experience() {
         <div className="relative">
           <div
             ref={lineRef}
-            className="absolute start-[7px] md:start-[11px] top-2 bottom-2 w-px origin-top bg-burgundy/15"
+            className="absolute start-[18px] top-2 bottom-2 w-px origin-top bg-burgundy/15"
             aria-hidden="true"
           />
 
           <div ref={listRef} className="space-y-16 md:space-y-20">
-            {experience.map((item, index) => (
+            {experience.map((item, index) => {
+              const RoleIcon = experienceMarks[item.id] ?? CircleCheck;
+              return (
               <FadeIn key={item.id} delay={index * 0.06}>
-                <article className="group relative ps-12 md:ps-16">
-                  <span
-                    data-experience-dot
-                    className="absolute start-0 top-1.5 h-[15px] w-[15px] md:h-[23px] md:w-[23px] rounded-full border-2 border-burgundy bg-soft-white transition-transform duration-300 group-hover:scale-110"
-                    aria-hidden="true"
-                  />
+                <article className="group relative ps-14 md:ps-16">
+                  <span className="absolute start-0 top-0.5">
+                    <Mark icon={RoleIcon} size="sm" />
+                  </span>
 
                   <div className="flex flex-wrap items-start justify-between gap-4 mb-5">
                     <div>
@@ -86,7 +89,8 @@ export function Experience() {
                     <div className="text-end">
                       <p className="text-base text-charcoal/70">{item.period[locale]}</p>
                       {item.location && (
-                        <p className="text-sm text-charcoal/55 mt-0.5">
+                        <p className="mt-0.5 inline-flex items-center gap-1.5 text-sm text-charcoal/55">
+                          <MapPin className="h-3.5 w-3.5 text-burgundy/70" aria-hidden="true" />
                           {item.location[locale]}
                         </p>
                       )}
@@ -103,7 +107,10 @@ export function Experience() {
                         key={highlight.en}
                         className="flex items-start gap-3 text-base text-charcoal/80"
                       >
-                        <span className="mt-3 h-px w-3.5 bg-gold/50 shrink-0" />
+                        <Glyph
+                          icon={CircleCheck}
+                          className="mt-1 text-burgundy"
+                        />
                         {highlight[locale]}
                       </li>
                     ))}
@@ -114,8 +121,9 @@ export function Experience() {
                       {item.technologies.map((tech) => (
                         <span
                           key={tech}
-                          className="px-3 py-1.5 text-xs tracking-wide uppercase border border-charcoal/10 text-charcoal/60 transition-colors duration-300 hover:border-burgundy/30 hover:text-burgundy"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs tracking-wide uppercase border border-charcoal/10 text-charcoal/60 transition-colors duration-300 hover:border-burgundy/30 hover:text-burgundy"
                         >
+                          <LabelIcon label={tech} className="text-burgundy/80" />
                           {tech}
                         </span>
                       ))}
@@ -123,7 +131,8 @@ export function Experience() {
                   )}
                 </article>
               </FadeIn>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>
