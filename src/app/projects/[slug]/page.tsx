@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!project) return { title: "Project Not Found" };
 
   return {
-    title: `${project.title.en} | Rawan Albalushi`,
+    title: project.title.en,
     description: project.summary.en,
   };
 }

@@ -13,7 +13,7 @@ import { Contact } from "@/components/sections/Contact";
 export const metadata: Metadata = {
   title: "Rawan Albalushi | Software Quality Assurance Engineer",
   description:
-    "Personal brand website of Rawan Albalushi — Software Quality Assurance Engineer and Software Engineer specializing in quality assurance, web and mobile development, and systems analysis.",
+    "Rawan Albalushi is a Software Quality Assurance Engineer and developer in Oman, working on requirements analysis, functional and API testing, and Laravel backend development for web and mobile products.",
 };
 
 export default function Home() {

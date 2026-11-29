@@ -14,13 +14,13 @@ export default function NotFound() {
           <p className="text-gold text-sm tracking-[0.3em] uppercase mb-5">404</p>
           <h1 className="font-display text-4xl md:text-5xl text-charcoal mb-5 leading-snug">Page not found</h1>
           <p className="text-charcoal/70 text-lg mb-10 leading-relaxed">
-            The page you&apos;re looking for doesn&apos;t exist or has been moved.
+            This page doesn&apos;t exist, or it may have moved.
           </p>
           <Link
             href="/"
             className="inline-flex items-center justify-center px-8 py-4 bg-burgundy text-soft-white text-base font-medium rounded-sm hover:bg-dark-burgundy transition-colors"
           >
-            Return home
+            Back to home
           </Link>
         </div>
       </main>

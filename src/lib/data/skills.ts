@@ -11,7 +11,7 @@ export const skillCategories: SkillCategory[] = [
       { en: "Manual Testing", ar: "الاختبار اليدوي" },
       { en: "Functional Testing", ar: "الاختبار الوظيفي" },
       { en: "Smoke Testing", ar: "اختبار التحقّق السريع" },
-      { en: "API Testing", ar: "اختبار واجهات البرمجة" },
+      { en: "API Testing", ar: "اختبار واجهات API" },
       { en: "User Acceptance Testing (UAT)", ar: "اختبار قبول المستخدم" },
       { en: "Test Planning", ar: "تخطيط الاختبار" },
       { en: "Test Case & Scenario Design", ar: "تصميم حالات وسيناريوهات الاختبار" },
@@ -59,8 +59,8 @@ export const skillCategories: SkillCategory[] = [
   {
     id: "competencies",
     title: {
-      en: "Analysis & Competencies",
-      ar: "التحليل والمهارات الأساسية",
+      en: "Analysis & Core Skills",
+      ar: "التحليل والمهارات العامة",
     },
     items: [
       { en: "Business Analysis", ar: "تحليل الأعمال" },

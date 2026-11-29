@@ -255,7 +255,7 @@ export function Hero() {
                 aria-hidden="true"
               />
               <p className="text-sm font-medium tracking-[0.18em] uppercase text-charcoal/60 mb-5 sm:mb-7">
-                {locale === "en" ? "Professional Focus" : "التركيز المهني"}
+                {locale === "en" ? "What I work on" : "مجالات عملي"}
               </p>
               <ul ref={itemsRef} className="space-y-3.5 sm:space-y-4">
                 {focusAreas.map((area, index) => {

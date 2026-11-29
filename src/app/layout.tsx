@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     template: "%s | Rawan Albalushi",
   },
   description:
-    "Personal brand website of Rawan Albalushi — Software Quality Assurance Engineer and Software Engineer specializing in quality assurance, web and mobile development, and systems analysis.",
+    "Rawan Albalushi is a Software Quality Assurance Engineer and developer in Oman, working on requirements analysis, functional and API testing, and Laravel backend development for web and mobile products.",
   keywords: [
     "Rawan Albalushi",
     "روان البلوشية",
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Rawan Albalushi | Software Quality Assurance Engineer",
     description:
-      "Software engineer specializing in quality assurance, web and mobile development, and systems analysis.",
+      "Software QA engineer and developer in Oman. I build and test web and mobile applications, from requirements to release.",
     type: "website",
     locale: "en_US",
     alternateLocale: "ar_OM",

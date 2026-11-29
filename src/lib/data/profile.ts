@@ -14,8 +14,8 @@ export const profile = {
     ar: "مسؤولة جودة البرمجيات",
   } satisfies LocalizedString,
   tagline: {
-    en: "Software engineer specializing in quality assurance, web and mobile development, and systems analysis.",
-    ar: "مهندسة برمجيات متخصصة في ضمان الجودة، وتطوير تطبيقات الويب والهاتف، وتحليل الأنظمة.",
+    en: "I build and test web and mobile applications, from requirements to release.",
+    ar: "أطوّر تطبيقات الويب والهاتف وأختبرها، من تحليل المتطلبات حتى الإطلاق.",
   } satisfies LocalizedString,
   email: "rawan.albaloushi1@gmail.com",
   phone: "+968 96339559",
@@ -37,8 +37,8 @@ export const focusAreas: LocalizedString[] = [
     ar: "ضمان جودة البرمجيات",
   },
   {
-    en: "Software Development",
-    ar: "تطوير البرمجيات",
+    en: "Backend Development with Laravel",
+    ar: "تطوير الأنظمة الخلفية باستخدام Laravel",
   },
   {
     en: "Web & Mobile Applications",
@@ -50,7 +50,7 @@ export const focusAreas: LocalizedString[] = [
   },
   {
     en: "REST API Testing",
-    ar: "اختبار واجهات برمجة التطبيقات",
+    ar: "اختبار واجهات REST API",
   },
   {
     en: "Business Analysis",

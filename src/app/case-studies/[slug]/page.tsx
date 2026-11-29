@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!project) return { title: "Case Study Not Found" };
 
   return {
-    title: `${project.title.en} — Case Study | Rawan Albalushi`,
+    title: `${project.title.en} — Case Study`,
     description: project.summary.en,
   };
 }

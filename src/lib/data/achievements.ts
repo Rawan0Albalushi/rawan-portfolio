@@ -13,8 +13,8 @@ export const achievements: Achievement[] = [
     },
     year: "2021",
     description: {
-      en: "Graduated with a GPA of 3.71 / 4.00 (Excellent), with a focus on software engineering.",
-      ar: "تخرجت بمعدل 3.71 / 4.00 (امتياز)، مع التركيز على هندسة البرمجيات.",
+      en: "Graduated with a GPA of 3.71 / 4.00 (Excellent).",
+      ar: "تخرّجت بمعدل تراكمي 3.71 من 4.00 بتقدير امتياز.",
     },
   },
   {
@@ -29,8 +29,8 @@ export const achievements: Achievement[] = [
     },
     year: "2021",
     description: {
-      en: "Awarded for a smart healthcare application for diabetes and blood pressure monitoring, with preliminary diagnosis capabilities.",
-      ar: "مُنحت عن تطبيق ذكي لمتابعة مرضى السكري وضغط الدم، مع إمكانيات للتشخيص الأولي ومتابعة المرضى.",
+      en: "Awarded for a smart healthcare app that monitors diabetes and blood pressure, with preliminary diagnosis features.",
+      ar: "عن تطبيق صحي ذكي لمتابعة مرضى السكري وضغط الدم، يتضمّن خصائص للتشخيص الأولي ومتابعة المرضى.",
     },
   },
 ];
